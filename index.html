@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expediente Técnico TI — Restock E.I.R.L.</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --beige-100: #fdf8f2;
+      --beige-200: #f5ece0;
+      --beige-300: #e8d5be;
+      --beige-400: #d4b896;
+      --beige-500: #b89470;
+      --brown-700: #7c5c3a;
+      --brown-800: #5c3d20;
+      --brown-900: #3e2510;
+      --accent: #c47d3c;
+      --accent-dark: #9e5e22;
+      --text-dark: #2d1f0e;
+      --text-mid: #5a4030;
+      --text-light: #8b6b4a;
+      --shadow-soft: 0 2px 16px rgba(100,60,20,0.08);
+      --shadow-card: 0 4px 24px rgba(100,60,20,0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--beige-100);
+      color: var(--text-dark);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--beige-200); }
+    ::-webkit-scrollbar-thumb { background: var(--beige-400); border-radius: 4px; }
+
+    /* ===== TOP NAVBAR ===== */
+    .top-bar {
+      background: var(--brown-800);
+      color: #f5ece0;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .top-bar .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--beige-200);
+    }
+    .top-bar .brand-logo {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 900; color: #fff;
+    }
+    .top-bar .meta-tag {
+      font-size: 0.72rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--beige-200);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ===== LAYOUT ===== */
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      background: var(--beige-200);
+      border-right: 1px solid var(--beige-300);
+      padding: 2rem 0;
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-light);
+      padding: 0 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .nav-item {
+      display: block;
+      padding: 0.6rem 1.5rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 0.88rem;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .nav-item:hover {
+      background: var(--beige-300);
+      color: var(--brown-800);
+      border-left-color: var(--beige-400);
+    }
+    .nav-item.active {
+      background: var(--beige-300);
+      color: var(--brown-800);
+      border-left-color: var(--accent);
+      font-weight: 700;
+    }
+    .nav-num {
+      display: inline-block;
+      width: 22px; height: 22px;
+      background: var(--beige-300);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 22px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-right: 0.5rem;
+      color: var(--accent);
+    }
+    .nav-item.active .nav-num {
+      background: var(--accent);
+      color: #fff;
+    }
+    .nav-item:focus-visible, .hamburger:focus-visible, .evidence-card:focus-visible, .doc-image-wrap:focus-visible, .acc-header:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid var(--beige-300);
+      margin: 1rem 1.5rem;
+    }
+    .team-box {
+      margin: 1rem 1rem 0;
+      background: var(--beige-100);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-mid);
+    }
+    .team-box strong { color: var(--brown-800); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      padding: 0;
+      overflow-y: auto;
+    }
+
+    /* ===== HERO PORTADA ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--brown-800) 0%, var(--brown-700) 60%, var(--accent-dark) 100%);
+      color: #f5ece0;
+      padding: 5rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .hero-eyebrow {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+    .badge.accent { background: var(--accent); border-color: var(--accent); }
+    .hero h1 {
+      font-size: 2.4rem;
+      line-height: 1.25;
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+    .hero-problem {
+      background: rgba(255,255,255,0.1);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      max-width: 640px;
+      margin-bottom: 2rem;
+      font-size: 1.0rem;
+      line-height: 1.6;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 0.75rem 1.25rem;
+      text-align: center;
+    }
+    .stat-pill .num { font-size: 1.6rem; font-weight: 700; color: #fff; display: block; }
+    .stat-pill .lbl { font-size: 0.72rem; opacity: 0.8; display: block; margin-top: 2px; }
+    .hero-team {
+      margin-top: 2.5rem;
+      font-size: 0.82rem;
+      opacity: 0.8;
+    }
+
+    /* ===== CHAPTER SECTIONS ===== */
+    .chapter {
+      padding: 4rem;
+      border-bottom: 1px solid var(--beige-300);
+    }
+    .chapter:last-child { border-bottom: none; }
+    .chapter-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .chapter-num-badge {
+      flex-shrink: 0;
+      width: 56px; height: 56px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+    .chapter-title-block {}
+    .chapter-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .chapter-title {
+      font-size: 1.75rem;
+      color: var(--brown-800);
+      line-height: 1.3;
+    }
+    .chapter-subtitle {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-top: 0.4rem;
+    }
+
+    /* ===== CONTENT BLOCKS ===== */
+    .section-title {
+      font-size: 1.1rem;
+      color: var(--brown-700);
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--beige-300);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::before {
+      content: '';
+      width: 4px; height: 1.1rem;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+    p { margin-bottom: 1rem; color: var(--text-mid); }
+    ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; color: var(--text-mid); }
+    li { margin-bottom: 0.4rem; }
+    strong { color: var(--brown-800); }
+
+    /* ===== CALLOUT BOX ===== */
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(135deg, var(--beige-200), var(--beige-100));
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-size: 1.05rem;
+      color: var(--brown-800);
+      font-style: italic;
+    }
+    .callout-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .source-note {
+      border: 1px solid #d6a858;
+      border-radius: var(--radius);
+      background: #fff8e9;
+      color: #654516;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+    }
+    .source-note a { color: var(--accent-dark); font-weight: 700; }
+    .source-appendix {
+      margin: 1.5rem 0;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 1rem 1.25rem;
+    }
+    .source-appendix summary {
+      color: var(--brown-800);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== CARDS GRID ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .card-icon {
+      width: 2rem; height: 2rem;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: var(--beige-200);
+      color: var(--accent-dark);
+      font-size: 0.65rem; font-weight: 800; letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+    .card h4 { font-size: 0.9rem; color: var(--brown-800); margin-bottom: 0.4rem; }
+    .card p { font-size: 0.85rem; margin: 0; }
+
+    /* ===== STAT BOXES ===== */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .stat-box {
+      background: linear-gradient(135deg, var(--brown-800), var(--brown-700));
+      color: #f5ece0;
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+    }
+    .stat-box .n { font-size: 2rem; font-weight: 900; color: #fff; display: block; }
+    .stat-box .l { font-size: 0.78rem; opacity: 0.85; }
+    .stat-box.accent-box {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+
+    /* ===== TABLE ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+    thead { background: var(--brown-800); color: var(--beige-100); }
+    thead th {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    tbody tr:nth-child(even) { background: var(--beige-100); }
+    tbody tr:hover { background: var(--beige-200); }
+    tbody td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--beige-200); color: var(--text-mid); vertical-align: top; }
+
+    /* ===== EVIDENCE GALLERY ===== */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .evidence-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--beige-300);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .evidence-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); }
+    .evidence-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .evidence-info {
+      padding: 0.75rem 1rem;
+    }
+    .evidence-info .fig-num {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .evidence-info p {
+      font-size: 0.82rem;
+      margin: 0.25rem 0 0;
+      color: var(--text-mid);
+    }
+
+    /* ===== DOC IMAGE (full page from PDF) ===== */
+    .doc-image-wrap {
+      margin: 1.5rem 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--beige-300);
+      cursor: pointer;
+    }
+    .doc-image-wrap .doc-label {
+      background: var(--brown-800);
+      color: var(--beige-200);
+      font-size: 0.75rem;
+      padding: 0.5rem 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .doc-image-wrap img {
+      width: 100%;
+      display: block;
+    }
+    .doc-image-wrap .doc-caption {
+      background: var(--beige-200);
+      font-size: 0.8rem;
+      color: var(--text-light);
+      padding: 0.5rem 1rem;
+      font-style: italic;
+    }
+
+    /* ===== LIKERT BARS ===== */
+    .likert-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .likert-label { font-size: 0.82rem; min-width: 220px; color: var(--text-mid); }
+    .likert-bar-wrap { flex: 1; height: 10px; background: var(--beige-200); border-radius: 5px; overflow: hidden; }
+    .likert-bar { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--accent), var(--brown-700)); transition: width 1s ease; }
+    .likert-val { font-size: 0.82rem; font-weight: 700; color: var(--brown-800); min-width: 36px; text-align: right; }
+
+    /* ===== STAKEHOLDER CARDS ===== */
+    .stk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .stk-card {
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      border: 1px solid var(--beige-300);
+      background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+    .stk-card .stk-id { font-size: 0.7rem; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .stk-card .stk-name { font-size: 0.95rem; font-weight: 700; color: var(--brown-800); margin: 0.3rem 0; }
+    .stk-card .stk-area { font-size: 0.78rem; color: var(--text-light); margin-bottom: 0.5rem; }
+    .stk-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin: 2px;
+      font-weight: 600;
+    }
+    .pill-poder { background: #e8d5be; color: var(--brown-800); }
+    .pill-alto { background: #2d7a3a; color: #fff; }
+    .pill-medio { background: var(--accent); color: #fff; }
+    .pill-bajo { background: #aaa; color: #fff; }
+    .pill-partidario { background: #2d7a3a; color: #fff; }
+    .pill-neutral { background: var(--accent); color: #fff; }
+
+    /* ===== ALTERNATIVAS ===== */
+    .alt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+    .alt-card {
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 2px solid;
+      position: relative;
+    }
+    .alt-card.selected { border-color: #2d7a3a; background: #f0f9f2; }
+    .alt-card.rejected { border-color: var(--beige-400); background: var(--beige-100); }
+    .alt-badge {
+      position: absolute;
+      top: -12px; right: 16px;
+      font-size: 0.72rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+    .alt-card.selected .alt-badge { background: #2d7a3a; color: #fff; }
+    .alt-card.rejected .alt-badge { background: var(--beige-400); color: var(--brown-900); }
+    .alt-score { font-size: 2rem; font-weight: 900; color: var(--brown-800); }
+    .score-label { font-size: 0.75rem; color: var(--text-light); }
+
+    /* ===== TIMELINE / PROCESS ===== */
+    .timeline { margin: 1.5rem 0; }
+    .tl-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: -1.25rem;
+      width: 2px;
+      background: var(--beige-300);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-dot {
+      width: 32px; height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      z-index: 1;
+    }
+    .tl-content { flex: 1; }
+    .tl-content h4 { color: var(--brown-800); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .tl-content p { font-size: 0.85rem; margin: 0; }
+
+    /* ===== ACCORDION ===== */
+    .accordion { margin: 1rem 0; }
+    .acc-item {
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+    .acc-header {
+      padding: 0.9rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--beige-200);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--brown-800);
+      transition: background 0.2s;
+      user-select: none;
+    }
+    .acc-header:hover { background: var(--beige-300); }
+    .acc-header.open { background: var(--brown-800); color: var(--beige-100); }
+    .acc-arrow {
+      width: 0.5rem; height: 0.5rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+    .acc-header.open .acc-arrow { transform: rotate(225deg); }
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: #fff;
+    }
+    .acc-body.open { max-height: 2000px; }
+    .acc-body-inner { padding: 1.25rem; }
+
+    /* ===== PROOF QUOTE ===== */
+    .quote-block {
+      background: var(--beige-200);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 0.5rem 0;
+      position: relative;
+    }
+    .quote-block::before {
+      content: '"';
+      position: absolute;
+      top: -10px; left: 12px;
+      font-size: 3rem;
+      color: var(--beige-400);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .quote-text { font-style: italic; color: var(--text-mid); font-size: 0.9rem; padding-top: 0.5rem; }
+    .quote-author { font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ===== PROGRESS INDICATOR ===== */
+    .reading-progress {
+      position: fixed;
+      top: 56px; left: 0; right: 0;
+      height: 3px;
+      background: var(--beige-300);
+      z-index: 999;
+    }
+    .reading-progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      width: 0;
+      transition: width 0.1s;
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .lightbox-overlay.active { display: flex; }
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: var(--radius);
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      line-height: 1;
+      border: 0;
+      background: transparent;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ccc;
+      font-size: 0.85rem;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-top {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 44px; height: 44px;
+      background: var(--brown-800);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.3s;
+      z-index: 500;
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--accent); }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--brown-900);
+      color: var(--beige-300);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+    .footer strong { color: var(--beige-200); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 56px 0 0 0;
+        height: calc(100vh - 56px);
+        z-index: 800;
+        width: 280px;
+        box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+      }
+      .sidebar.open { display: block; }
+      .hamburger { display: flex; }
+      .chapter { padding: 2.5rem 1.5rem; }
+      .hero { padding: 3rem 1.5rem 2.5rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .alt-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-stats { gap: 0.75rem; }
+      .stat-box .n { font-size: 1.5rem; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .evidence-grid { grid-template-columns: 1fr 1fr; }
+      table { font-size: 0.78rem; }
+      thead th, tbody td { padding: 0.5rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen" aria-hidden="true" onclick="closeLightbox(event)">
+  <button class="lightbox-close" type="button" aria-label="Cerrar imagen ampliada" onclick="closeLightbox()">Cerrar</button>
+  <img class="lightbox-img" id="lb-img" src="" alt="" />
+  <p class="lightbox-caption" id="lb-cap"></p>
+</div>
+
+<!-- READING PROGRESS -->
+<div class="reading-progress"><div class="reading-progress-bar" id="rp-bar"></div></div>
+
+<!-- TOP BAR -->
+<nav class="top-bar">
+  <div class="brand">
+    <div class="brand-logo">R</div>
+    <span>Restock E.I.R.L. · Expediente TI</span>
+    <span class="meta-tag">UNTELS · IS08</span>
+  </div>
+  <div class="hamburger" id="ham-btn" role="button" tabindex="0" aria-label="Abrir menú de capítulos" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <p class="sidebar-title">Contenido del expediente</p>
+
+    <a class="nav-item active" role="button" tabindex="0" onclick="navTo('portada')">
+      <span class="nav-num">P</span> Portada
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap1')">
+      <span class="nav-num">1</span> Planteamiento y Contexto
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap2')">
+      <span class="nav-num">2</span> Marco Contextual y Evidencias
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap3')">
+      <span class="nav-num">3</span> Gestión de Stakeholders
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap4')">
+      <span class="nav-num">4</span> Árbol de Problemas
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap5')">
+      <span class="nav-num">5</span> Objetivos y Alternativas
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap6')">
+      <span class="nav-num">6</span> Línea Base del Alcance
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap7')">
+      <span class="nav-num">7</span> Línea Base del Cronograma
+    </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap8')">
+      <span class="nav-num">8</span> Línea Base de Costos
+    </a>
+
+    <hr class="sidebar-divider" />
+
+    <div class="team-box">
+      <strong>Equipo formulador</strong><br/>
+      Garibay Salazar, Claudia<br/>
+      Correa Cardenas, Piero<br/>
+      Romero Flores, Sebasthian<br/>
+      Barrios Fernandez, Victor Joel<br/>
+      De la Torre Zuñiga, Daniela<br/>
+      <br/>
+      <strong>Curso</strong><br/>
+      Formulación y Evaluación de Proyectos TI<br/>
+      UNTELS — Ingeniería de Sistemas
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main-scroll">
+
+    <!-- ======= PORTADA ======= -->
+    <section class="hero" id="portada">
+      <div class="hero-eyebrow">
+        <span class="badge accent">Caso de estudio · Restock E.I.R.L.</span>
+        <span class="badge">Tienda de sneakers de colección</span>
+        <span class="badge">Lima, Perú · 2026</span>
+      </div>
+      <h1>Diagnóstico del control del inventario y de la seguridad del almacén de Restock E.I.R.L.</h1>
+      <div class="hero-problem">
+        <strong>Problema central:</strong> Pérdida de trazabilidad y visibilidad en tiempo real del inventario físico, con alta vulnerabilidad ante mermas y riesgos de seguridad en el almacén de Restock Perú. Se origina en un control manual y descentralizado del inventario en hojas de cálculo y en una custodia de la mercadería que no deja registro de quién entra, qué sale ni cuándo.
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="num">S/ 40K</span>
+          <span class="lbl">pérdida anual estimada</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">9–12</span>
+          <span class="lbl">pedidos cancelados/mes</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">93,6%</span>
+          <span class="lbl">exactitud del inventario</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">28</span>
+          <span class="lbl">pares sin explicación</span>
+        </div>
+        <div class="stat-pill">
+          <span class="num">8</span>
+          <span class="lbl">capítulos del expediente</span>
+        </div>
+      </div>
+      <div class="hero-team">
+        Por el equipo del proyecto · Ingeniería de Sistemas · Formulación de Proyectos TI · UNTELS
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 1 ======= -->
+    <section class="chapter" id="cap1">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">01</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Contexto del negocio</div>
+          <h2 class="chapter-title">Planteamiento del Proyecto y Contexto del Negocio</h2>
+          <p class="chapter-subtitle">Quiénes somos, cómo vende Restock, qué problema se observa y qué valor está en riesgo.</p>
+        </div>
+      </div>
+
+      <!-- EVIDENCIA FOTOGRÁFICA -->
+      <div class="section-title">Evidencias de campo — Así trabaja hoy Restock</div>
+      <p>Fotografías de campo fechadas el 12 de octubre de 2026. Muestran el punto de partida: stock en hojas de cálculo, mercadería de alto valor sin registro de accesos y coordinación por WhatsApp.</p>
+
+      <div class="evidence-grid">
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.44.jpeg', 'Evidencia 1 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.44.jpeg" alt="Evidencia de campo 1" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 01</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.45.jpeg', 'Evidencia 2 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.45.jpeg" alt="Evidencia de campo 2" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 02</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.45 (1).jpeg', 'Evidencia 3 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.45 (1).jpeg" alt="Evidencia de campo 3" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 03</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.46.jpeg', 'Evidencia 4 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 18.43.46.jpeg" alt="Evidencia de campo 4" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 04</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 19.47.26.jpeg', 'Evidencia 5 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 19.47.26.jpeg" alt="Evidencia de campo 5" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 05</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 19.47.26 (1).jpeg', 'Evidencia 6 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 19.47.26 (1).jpeg" alt="Evidencia de campo 6" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 06</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('imagenes/evidencia/WhatsApp Image 2026-10-12 at 19.49.41.jpeg', 'Evidencia 7 — Campo')">
+          <img src="imagenes/evidencia/WhatsApp Image 2026-10-12 at 19.49.41.jpeg" alt="Evidencia de campo 7" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Evidencia · 07</div>
+            <p>Fotografía de campo — Restock E.I.R.L.</p>
+          </div>
+        </div>
+        <div class="evidence-card" onclick="openLightbox('archivos/ANALISIS DE PROBLEMA.jpeg', 'Árbol de Análisis de Problema')">
+          <img src="archivos/ANALISIS DE PROBLEMA.jpeg" alt="Análisis de Problema" loading="lazy" />
+          <div class="evidence-info">
+            <div class="fig-num">Figura · 08</div>
+            <p>Análisis de Problema — Diagrama</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.1 -->
+      <div class="section-title">1.1 Información General y Modelo Comercial</div>
+      <p>Restock E.I.R.L. es una empresa peruana orientada al segmento minorista de calzado urbano exclusivo de alta gama, especializada en <strong>sneakers de colección y ediciones limitadas</strong> de marcas como Nike, Jordan, Adidas y colaboraciones de alta costura, complementado con indumentaria streetwear y accesorios. Su modelo comercial es híbrido y asistido:</p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h4>Canal físico</h4>
+          <p>Salón de exhibición y venta en Lima donde los clientes validan originalidad y estado de las piezas.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">WEB</div>
+          <h4>Catálogo web</h4>
+          <p>restock.com.pe — carrito de compras sin pasarela de pagos que deriva a WhatsApp para confirmación.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">APP</div>
+          <h4>Venta asistida</h4>
+          <p>@restock.pe en Instagram y WhatsApp Business para confirmar disponibilidad y coordinar despacho.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">SKU</div>
+          <h4>Portafolio</h4>
+          <p>~300 pares de sneakers (S/450–S/5,000), ~100 prendas streetwear, ~100 accesorios. Ticket promedio: S/780.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspecto</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Qué vende</strong></td><td>Sneakers exclusivos, streetwear y accesorios de Nike, Jordan, Adidas y OFF-WHITE</td></tr>
+            <tr><td><strong>Dónde vende</strong></td><td>Tienda física en Lima y canales digitales: restock.com.pe, Instagram y WhatsApp</td></tr>
+            <tr><td><strong>Cuánto vende online</strong></td><td>Unos 180 pedidos al mes con ticket promedio de S/780</td></tr>
+            <tr><td><strong>Qué lo hace delicado</strong></td><td>Alto valor unitario, ediciones limitadas e identificación por marca, modelo, color y talla</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="section-title">1.2 Diagnóstico Situacional y Planteamiento del Problema</div>
+      <ul>
+        <li><strong>Diagnóstico operativo:</strong> Existe un descuadre constante entre las hojas de cálculo y el inventario físico. En el conteo de agosto de 2026 se encontraron <strong>861 de los 920 pares registrados (93,6% de exactitud)</strong>; 28 pares quedaron sin explicación.</li>
+        <li><strong>Causas principales:</strong> La ubicación y la identificación de cada par dependen de la memoria y la vista del personal; los accesos al almacén y los movimientos de mercadería no dejan registro; el inventario se concilia a mano en hojas de cálculo separadas de la custodia física.</li>
+        <li><strong>Consecuencias directas:</strong> Desfases continuos entre stock físico y registro contable; detección tardía o nula de mermas y sustracciones internas; pérdidas por cancelaciones de compras online.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-label">Problema General</div>
+        Pérdida de trazabilidad y visibilidad en tiempo real del inventario físico, con alta vulnerabilidad ante mermas y riesgos de seguridad en el almacén de Restock Perú. Se origina en un control manual y descentralizado del inventario en hojas de cálculo y en una custodia de la mercadería que no deja registro de quién entra, qué sale ni cuándo.
+      </div>
+
+      <!-- 1.3 -->
+      <div class="section-title">1.3 Justificación, Valor en Riesgo y Caso de Negocio</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="n">S/ 40K</span>
+          <span class="l">pérdida anual estimada por gerencia</span>
+        </div>
+        <div class="stat-box accent-box">
+          <span class="n">S/ 19,6K</span>
+          <span class="l">mermas estimadas al año · 28 pares</span>
+        </div>
+        <div class="stat-box">
+          <span class="n">S/ 20K/año</span>
+          <span class="l">margen perdido por ventas canceladas</span>
+        </div>
+        <div class="stat-box accent-box">
+          <span class="n">1.5 días</span>
+          <span class="l">duración del conteo completo</span>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Valor en riesgo (tiempo):</strong> Cada conteo completo toma día y medio con cuatro personas y se hace cada dos meses; cerrar el mes con contabilidad toma unos dos días de revisión de diferencias.</li>
+        <li><strong>Valor en riesgo (intangible):</strong> Reputación en Instagram y web por pedidos cancelados, confianza de coleccionistas y seguridad del personal ante faltantes sin explicación.</li>
+        <li><strong>Supuestos y restricciones:</strong> Presupuesto limitado; personal con experiencia en ventas, sin formación técnica; el cambio no puede detener las ventas diarias; sin área de TI definida.</li>
+      </ul>
+
+      <!-- Marco PMBOK -->
+      <div class="callout" style="font-size:0.88rem; font-style:normal;">
+        <div class="callout-label">Marco PMBOK 7</div>
+        Dominio de desempeño de <strong>Entrega</strong> y principio <strong>Enfocarse en el valor</strong>; el caso de negocio se plantea desde la necesidad y el valor en riesgo, no desde una solución.
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 2 ======= -->
+    <section class="chapter" id="cap2">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">02</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Entorno y evidencias</div>
+          <h2 class="chapter-title">Marco Contextual, Entorno Organizacional y Evidencias de Campo</h2>
+          <p class="chapter-subtitle">Entorno de la empresa, entrevistas y cuestionarios a todo el personal, evidencias fotográficas y diagnóstico de la situación actual.</p>
+        </div>
+      </div>
+
+      <div class="section-title">2.1 Factores Ambientales de la Empresa (EEFs)</div>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">ORG</div>
+          <h4>Cultura organizacional</h4>
+          <p>Manejo flexible con apertura al cambio. Disposición 4.11–4.50 en cuestionario Likert.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">DAT</div>
+          <h4>Estructura</h4>
+          <p>Jerarquía simple. No hay área de TI definida ni responsable exclusivo.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">TI</div>
+          <h4>Infraestructura</h4>
+          <p>Equipos básicos, internet estándar, sin servidores propios. Inventario en Excel.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">LEY</div>
+          <h4>Regulaciones</h4>
+          <p>Ley 29571 (Consumidor) y Ley 29733 (Protección de Datos Personales).</p>
+        </div>
+      </div>
+
+      <!-- Documento del expediente (página con organigrama) -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p3.png','Fig. 2 — Organigrama Restock E.I.R.L.')">
+        <div class="doc-label">Expediente Técnico — Organigrama de la empresa</div>
+        <img src="assets/images/cap17_full_p3.png" alt="Organigrama Restock" loading="lazy" />
+        <div class="doc-caption">Fig. 2 — Organigrama de Restock E.I.R.L. · Haz clic para ampliar</div>
+      </div>
+
+      <div class="section-title">2.3 Levantamiento de Información: Entrevistas por perfil</div>
+      <p>Se aplicaron dos instrumentos a los cuatro perfiles de la empresa: una <strong>entrevista semi-estructurada</strong> (presencial, 20–30 min) y un <strong>cuestionario Likert</strong> (escala 1–5). Las entrevistas se realizaron del 14 al 26 de setiembre de 2026; los cuestionarios del 28 de setiembre al 2 de octubre de 2026.</p>
+
+      <div class="source-note" role="note">
+        <strong>Nota de validación:</strong> el documento de contenido para la web indica que los resultados de entrevistas y cuestionarios son simulados para el diseño y deben reemplazarse por datos reales antes de entregar. Por ello, las citas y cifras de esta sección son material de referencia, no resultados verificados.
+        El libro de respuestas original no se incluye en esta versión del sitio.
+      </div>
+
+      <div class="accordion">
+        <!-- Entrevista 1 -->
+        <div class="acc-item">
+          <div class="acc-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>Entrevista 1 · Gerencia y Administración (E1–E2) · 12 preguntas</span>
+            <span class="acc-arrow" aria-hidden="true"></span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <div class="quote-block">
+                <div class="quote-text">«Casi todas las semanas aparece alguna diferencia. Los pares de lanzamiento limitado son los que más duelen.»</div>
+                <div class="quote-author">E1 — Gerente General · P1</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Unos 20 mil soles al año, pero es un cálculo mío: nadie lo mide.»</div>
+                <div class="quote-author">E1 — Gerente General · P2 (pérdidas por pares que no aparecen)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«No me entero. Hay cuatro llaves y nadie anota quién entra ni a qué hora.»</div>
+                <div class="quote-author">E1 — Gerente General · P5 (accesos fuera de horario)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«En un Excel. Lo actualizan el jefe de almacén, el jefe de ventas y el contador al cerrar el día, y a veces hay copias distintas.»</div>
+                <div class="quote-author">E1 — Gerente General · P7 (control de inventario)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Cada cierre de mes me toma unos dos días averiguar por qué no cuadra el Excel con las compras y ventas.»</div>
+                <div class="quote-author">E2 — Contador / Administrador · P8</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Son abiertos si no se les complica. El temor es que se retrase la venta del día.»</div>
+                <div class="quote-author">E1 — Gerente General · P12 (actitud del equipo)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entrevista 2 -->
+        <div class="acc-item">
+          <div class="acc-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>Entrevista 2 · Almacén e Inventarios (E3–E4) · 9 preguntas</span>
+            <span class="acc-arrow" aria-hidden="true"></span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <div class="quote-block">
+                <div class="quote-text">«Donde hay espacio, y cerca de la salida si rota mucho. No hay una regla escrita.»</div>
+                <div class="quote-author">E3 — Jefe de Almacén · P1 (ubicación de mercadería nueva)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Pregunto por WhatsApp y busco caja por caja. Me puedo demorar de 8 a 12 minutos.»</div>
+                <div class="quote-author">E4 — Auxiliar de almacén · P2</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«De 3 a 5 veces por semana.»</div>
+                <div class="quote-author">E3 — Jefe de Almacén · P3 (veces que el Excel no coincide)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Cada dos meses; toma día y medio con cuatro personas. En agosto había 920 pares en el Excel y encontramos 861; 31 aparecieron después en otra ubicación o talla y 28 no se explicaron.»</div>
+                <div class="quote-author">E3 — Jefe de Almacén · P4 (conteo completo)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Cuatro llaves: gerente, jefe de almacén, jefe de ventas y administración. No se registra nada.»</div>
+                <div class="quote-author">E3 — Jefe de Almacén · P6 (accesos)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entrevista 3 -->
+        <div class="acc-item">
+          <div class="acc-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>Entrevista 3 · Ventas y Tienda (E5–E6) · 7 preguntas</span>
+            <span class="acc-arrow" aria-hidden="true"></span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <div class="quote-block">
+                <div class="quote-text">«Miro el Excel y pregunto al almacén por WhatsApp. A veces demora de 5 a 10 minutos y el cliente se va.»</div>
+                <div class="quote-author">E6 — Vendedor · P1</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Entre 6 y 8 veces al mes en tienda.»</div>
+                <div class="quote-author">E5 — Jefe de Ventas · P2 (ofrece par que luego no aparece)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Se confirma a mano. Una vez le vendimos el mismo par a dos clientes, uno en tienda y otro por Instagram.»</div>
+                <div class="quote-author">E6 — Vendedor · P3 (venta simultánea online/tienda)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Se molestan y a veces lo comentan en Instagram. Algunos ya no vuelven.»</div>
+                <div class="quote-author">E5 — Jefe de Ventas · P4 (reclamos de clientes)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entrevista 4 -->
+        <div class="acc-item">
+          <div class="acc-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleAcc(this)">
+            <span>Entrevista 4 · Marketing y E-commerce (E7) · 6 preguntas</span>
+            <span class="acc-arrow" aria-hidden="true"></span>
+          </div>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <div class="quote-block">
+                <div class="quote-text">«A mano, al final del día, según el Excel.»</div>
+                <div class="quote-author">E7 — Especialista en Marketing · P1 (actualización de stock en web)</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«Sí. En el último lanzamiento se promocionaron 12 pares de un modelo y al revisar solo había 9.»</div>
+                <div class="quote-author">E7 — Especialista en Marketing · P2</div>
+              </div>
+              <div class="quote-block">
+                <div class="quote-text">«No hay un procedimiento definido. Los datos están en hojas y en chats.»</div>
+                <div class="quote-author">E7 — Especialista en Marketing · P5 (protección de datos)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIKERT -->
+      <div class="section-title">2.3.3 Resultados de Encuestas Likert</div>
+      <p>Escala de 1 a 5. Un puntaje alto significa que el problema está presente. Se muestran dimensiones seleccionadas del consolidado; el archivo de respuestas y el resto de dimensiones no se incluyen en esta versión del sitio.</p>
+
+      <div class="likert-row"><div class="likert-label">Seguridad y custodia — Almacén C</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:90%"></div></div><div class="likert-val">4,50</div></div>
+      <div class="likert-row"><div class="likert-label">Seguridad y custodia — Gerencia C</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:87.6%"></div></div><div class="likert-val">4,38</div></div>
+      <div class="likert-row"><div class="likert-label">Mermas y costos — Gerencia A</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:85%"></div></div><div class="likert-val">4,25</div></div>
+      <div class="likert-row"><div class="likert-label">Disponibilidad real de stock — Ventas A</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:85%"></div></div><div class="likert-val">4,25</div></div>
+      <div class="likert-row"><div class="likert-label">Registro e inventario — Gerencia B</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:82.4%"></div></div><div class="likert-val">4,12</div></div>
+      <div class="likert-row"><div class="likert-label">Registro e inventario — Almacén B</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:82.4%"></div></div><div class="likert-val">4,12</div></div>
+      <div class="likert-row"><div class="likert-label">Coordinación e información — Ventas C</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:83.4%"></div></div><div class="likert-val">4,17</div></div>
+      <div class="likert-row"><div class="likert-label">Disposición al cambio — Gerencia E</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:90%"></div></div><div class="likert-val">4,50</div></div>
+      <div class="likert-row"><div class="likert-label">Disposición al cambio — Almacén E</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:90%"></div></div><div class="likert-val">4,50</div></div>
+      <div class="likert-row"><div class="likert-label">Disposición al cambio — Marketing D</div><div class="likert-bar-wrap"><div class="likert-bar" style="width:90%"></div></div><div class="likert-val">4,50</div></div>
+
+      <!-- Línea base de indicadores -->
+      <div class="section-title">2.4 Línea Base de Indicadores (Estado AS-IS)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Indicador</th><th>Valor actual</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td>Exactitud del inventario (agosto 2026)</td><td><strong>93,6%</strong> (861 de 920 pares)</td><td>E3 P4</td></tr>
+            <tr><td>Pares con diferencia sin explicar</td><td><strong>28 pares</strong> (3,0%) ≈ S/ 19,600</td><td>E3 P4</td></tr>
+            <tr><td>Veces/semana que el par del Excel no aparece</td><td><strong>3 a 5 veces</strong></td><td>E3 P3</td></tr>
+            <tr><td>Tiempo de búsqueda de un par mal ubicado</td><td><strong>8 a 12 minutos</strong></td><td>E4 P2</td></tr>
+            <tr><td>Duración del conteo completo</td><td><strong>Día y medio · 4 personas · cada 2 meses</strong></td><td>E3 P4</td></tr>
+            <tr><td>Pedidos online cancelados por falta de stock</td><td><strong>9 a 12 al mes</strong> de 180 (5–6,7%)</td><td>E1 P4</td></tr>
+            <tr><td>Pares ofrecidos en tienda que no aparecen</td><td><strong>6 a 8 al mes</strong></td><td>E5 P2</td></tr>
+            <tr><td>Entregas con error (modelo/color/talla)</td><td><strong>2 a 3 por trimestre</strong></td><td>E6 P5</td></tr>
+            <tr><td>Llaves sin registro de accesos</td><td><strong>4 llaves</strong></td><td>E3 P6</td></tr>
+            <tr><td>Faltantes de edición limitada sin explicación</td><td><strong>4 pares · 2 casos en 12 meses</strong></td><td>E1 P6</td></tr>
+            <tr><td>Tiempo de revisión en cierre mensual</td><td><strong>Unos 2 días</strong></td><td>E2 P8</td></tr>
+            <tr><td>Tiempo para armar reporte de stock</td><td><strong>1 a 2 horas</strong></td><td>E4 P7</td></tr>
+            <tr><td>Pérdida anual estimada por gerencia</td><td><strong>Unos S/ 40,000</strong></td><td>E1 P2 y P4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 3 ======= -->
+    <section class="chapter" id="cap3">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">03</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Stakeholders</div>
+          <h2 class="chapter-title">Gestión Estratégica de Stakeholders</h2>
+          <p class="chapter-subtitle">Quién decide, quién opera y quién depende del inventario dentro de la empresa.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="font-size:0.88rem; font-style:normal;">
+        <div class="callout-label">Marco PMBOK 7</div>
+        Dominio de desempeño de <strong>Interesados</strong> y principio <strong>Involucrarse eficazmente con los interesados</strong>. Se aplican: cuadrícula de poder e interés, cubo de interesados y modelo de prominencia.
+      </div>
+
+      <div class="section-title">3.1 Registro de Interesados</div>
+      <div class="stk-grid">
+        <div class="stk-card">
+          <div class="stk-id">STK-01</div>
+          <div class="stk-name">Gerente General</div>
+          <div class="stk-area">Dirección</div>
+          <span class="stk-pill pill-alto">Poder: 5</span>
+          <span class="stk-pill pill-alto">Interés: 5</span>
+          <span class="stk-pill pill-partidario">Partidario</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Decide compras, reposición y seguridad; responde por las pérdidas.</p>
+        </div>
+        <div class="stk-card">
+          <div class="stk-id">STK-02</div>
+          <div class="stk-name">Jefe de Almacén</div>
+          <div class="stk-area">Inventario y operaciones</div>
+          <span class="stk-pill pill-alto">Poder: 4</span>
+          <span class="stk-pill pill-alto">Interés: 5</span>
+          <span class="stk-pill pill-partidario">Partidario</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Recibe, ubica y cuenta la mercadería; guarda una llave.</p>
+        </div>
+        <div class="stk-card">
+          <div class="stk-id">STK-03</div>
+          <div class="stk-name">Jefe de Ventas</div>
+          <div class="stk-area">Ventas y atención al cliente</div>
+          <span class="stk-pill pill-alto">Poder: 4</span>
+          <span class="stk-pill pill-alto">Interés: 5</span>
+          <span class="stk-pill pill-partidario">Partidario</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Confirma stock en tienda y actualiza el Excel; guarda una llave.</p>
+        </div>
+        <div class="stk-card">
+          <div class="stk-id">STK-04</div>
+          <div class="stk-name">Contador / Administrador</div>
+          <div class="stk-area">Administrativa y financiera</div>
+          <span class="stk-pill pill-alto">Poder: 4</span>
+          <span class="stk-pill pill-alto">Interés: 4</span>
+          <span class="stk-pill pill-partidario">Partidario</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Concilia el inventario con la contabilidad; guarda una llave.</p>
+        </div>
+        <div class="stk-card">
+          <div class="stk-id">STK-05</div>
+          <div class="stk-name">Especialista Marketing</div>
+          <div class="stk-area">Marketing y e-commerce</div>
+          <span class="stk-pill pill-bajo">Poder: 2</span>
+          <span class="stk-pill pill-alto">Interés: 4</span>
+          <span class="stk-pill pill-partidario">Partidario</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Publica el stock en web e Instagram y lanza campañas.</p>
+        </div>
+        <div class="stk-card">
+          <div class="stk-id">STK-06</div>
+          <div class="stk-name">Personal de tienda</div>
+          <div class="stk-area">Ventas y atención al cliente</div>
+          <span class="stk-pill pill-bajo">Poder: 1</span>
+          <span class="stk-pill pill-alto">Interés: 5</span>
+          <span class="stk-pill pill-neutral">Neutral</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Ofrece pares al cliente y confirma disponibilidad por WhatsApp.</p>
+        </div>
+        <div class="stk-card">
+          <div class="stk-id">STK-07</div>
+          <div class="stk-name">Auxiliar de almacén</div>
+          <div class="stk-area">Inventario y operaciones</div>
+          <span class="stk-pill pill-bajo">Poder: 1</span>
+          <span class="stk-pill pill-alto">Interés: 5</span>
+          <span class="stk-pill pill-neutral">Neutral</span>
+          <p style="font-size:0.78rem;margin-top:0.5rem;color:var(--text-light)">Busca, acomoda y anota los movimientos físicos.</p>
+        </div>
+      </div>
+
+      <div class="section-title">3.3 Expectativas y Necesidades</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Interesado</th><th>Expectativa principal</th><th>Qué le afecta hoy</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Gerente General</strong></td><td>Proteger el inventario, eliminar mermas y asegurar ROI positivo</td><td>No sabe cuánto pierde ni cuándo salió un par faltante</td></tr>
+            <tr><td><strong>Jefe de Almacén</strong></td><td>Controlar stock y evitar mermas por ubicación o acceso</td><td>Cajas mal ubicadas y llaves sin registro</td></tr>
+            <tr><td><strong>Jefe de Ventas</strong></td><td>Disponibilidad real y rápida de stock</td><td>Ofrece pares que no aparecen, 6–8 veces al mes</td></tr>
+            <tr><td><strong>Contador</strong></td><td>Cierres contables sin diferencias inexplicables</td><td>Dos días de revisión al mes</td></tr>
+            <tr><td><strong>Marketing</strong></td><td>Web y campañas alineadas con el stock real</td><td>Publicó 12 pares de un modelo y solo había 9</td></tr>
+            <tr><td><strong>Personal tienda</strong></td><td>Confirmar una talla sin demorar al cliente</td><td>Esperas de 5–10 min y pares vendidos dos veces</td></tr>
+            <tr><td><strong>Auxiliar almacén</strong></td><td>Encontrar rápido cada par y registrar sin errores</td><td>Búsquedas de 8–12 min y anotaciones en papel</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">3.5 Matriz RACI — Responsabilidades Actuales</div>
+      <div class="callout" style="font-style:normal;font-size:0.88rem;">
+        <strong>Hallazgo crítico:</strong> Dos procesos no tienen ningún responsable que rinda cuentas (A): la <strong>actualización del Excel de inventario</strong> y la <strong>custodia de llaves y acceso al almacén</strong>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Proceso</th><th>Gerente</th><th>Jefe Almacén</th><th>Auxiliar</th><th>Jefe Ventas</th><th>Vendedores</th><th>Marketing</th><th>Contador</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Recepción de mercadería</td><td>I</td><td><strong>A</strong></td><td>R</td><td>I</td><td>–</td><td>–</td><td>C</td></tr>
+            <tr><td>Ubicación en anaqueles</td><td>–</td><td><strong>A</strong></td><td>R</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Actualización del Excel</td><td>I</td><td>R</td><td>R</td><td>R</td><td>–</td><td>–</td><td>R</td></tr>
+            <tr><td>Conteo de inventario</td><td>I</td><td><strong>A</strong></td><td>R</td><td>C</td><td>R</td><td>–</td><td>C</td></tr>
+            <tr><td>Confirmación de stock</td><td>–</td><td>C</td><td>–</td><td><strong>A</strong></td><td>R</td><td>R</td><td>–</td></tr>
+            <tr><td>Publicación web/Instagram</td><td>–</td><td>I</td><td>–</td><td>C</td><td>–</td><td><strong>A/R</strong></td><td>–</td></tr>
+            <tr><td>Custodia de llaves</td><td>R</td><td>R</td><td>–</td><td>R</td><td>–</td><td>–</td><td>R</td></tr>
+            <tr><td>Conciliación contable</td><td>I</td><td>C</td><td>–</td><td>–</td><td>–</td><td>–</td><td><strong>A/R</strong></td></tr>
+            <tr><td>Decisión de compra</td><td><strong>A</strong></td><td>C</td><td>–</td><td>C</td><td>–</td><td>C</td><td>C</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 4 ======= -->
+    <section class="chapter" id="cap4">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">04</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Árbol de problemas</div>
+          <h2 class="chapter-title">Árbol de Problemas: Causas, Problema Central y Efectos</h2>
+          <p class="chapter-subtitle">De dónde nacen los descuadres y las mermas, con la evidencia de las entrevistas y del cuestionario.</p>
+        </div>
+      </div>
+
+      <!-- Imagen JPEG del árbol de problemas -->
+      <div class="doc-image-wrap" onclick="openLightbox('archivos/ANALISIS DE PROBLEMA.jpeg', 'Fig. 8 — Árbol de Problemas de Restock E.I.R.L.')">
+        <div class="doc-label">Figura 8 — Árbol de Problemas de Restock E.I.R.L.</div>
+        <img src="archivos/ANALISIS DE PROBLEMA.jpeg" alt="Árbol de Problemas" loading="lazy" style="max-height:600px; object-fit:contain;" />
+        <div class="doc-caption">Árbol de Problemas — Causas, Problema Central y Efectos · Haz clic para ampliar</div>
+      </div>
+
+      <!-- Imagen del expediente técnico (página con árbol) -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p22.png','Árbol de Problemas — Expediente Técnico')">
+        <div class="doc-label">Expediente Técnico — Árbol de Problemas (detalle)</div>
+        <img src="assets/images/cap17_full_p22.png" alt="Árbol de Problemas Expediente" loading="lazy" />
+        <div class="doc-caption">Árbol de Problemas — vista del expediente técnico · Haz clic para ampliar</div>
+      </div>
+
+      <div class="section-title">4.2 Detalle por Nivel con Evidencia</div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">1</div>
+          <div class="tl-content">
+            <h4>Efecto Final</h4>
+            <p>Pérdida de rentabilidad y de competitividad: la empresa no puede crecer ni ampliar sus canales sin aumentar sus pérdidas. <em>(E1 P11 · pérdida estimada S/40,000/año)</em></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">2</div>
+          <div class="tl-content">
+            <h4>Efectos Indirectos</h4>
+            <p><strong>EI-1:</strong> Pérdidas económicas por mermas de alto valor y ventas online canceladas <em>(Likert Gerencia A: 4,25)</em><br/>
+            <strong>EI-2:</strong> Clientes insatisfechos y reputación dañada en web e Instagram <em>(E1 P3 · Ventas B: 3,50)</em></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">3</div>
+          <div class="tl-content">
+            <h4>Efectos Directos</h4>
+            <p><strong>ED-1:</strong> Desfases continuos entre stock físico y registro contable <em>(59 de 920 pares con diferencia)</em><br/>
+            <strong>ED-2:</strong> Detección tardía o nula de mermas y sustracciones <em>(4 pares, 2 casos en 12 meses)</em><br/>
+            <strong>ED-3:</strong> Cancelaciones de compras online por falta de stock real <em>(9–12 pedidos/mes)</em></p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--brown-800);">4</div>
+          <div class="tl-content">
+            <h4>Problema Central</h4>
+            <p>Pérdida de trazabilidad y visibilidad en tiempo real del inventario físico, con alta vulnerabilidad ante mermas y accesos no registrados en el almacén de Restock.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">5</div>
+          <div class="tl-content">
+            <h4>Causa Directa 1 — Identificación por vista y memoria</h4>
+            <p>La ubicación de cada par depende de la vista y la memoria del personal <em>(Likert Almacén A: 4,12)</em>. Causas: mercadería sin posición fija (A1: 3,50), pares confundidos a simple vista (A2: 4,00), ubicación sin anotar (A3: 4,50).</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">6</div>
+          <div class="tl-content">
+            <h4>Causa Directa 2 — Accesos sin registro</h4>
+            <p>Los accesos al almacén y movimientos de mercadería no dejan registro <em>(Almacén C: 4,50 · Gerencia C: 4,38)</em>. Causas: 4 llaves sin registro (C2: 5,00), movimientos por WhatsApp no anotados (C1: 4,67), nadie rinde cuentas por la custodia (RACI).</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">7</div>
+          <div class="tl-content">
+            <h4>Causa Directa 3 — Control manual en hojas separadas</h4>
+            <p>El inventario se controla en hojas de cálculo desconectadas de la custodia física <em>(Gerencia B + Almacén B + Marketing B: 4,12 cada uno)</em>. Causas: Excel tardío con copias distintas (B1: 5,00), conteo bimestral de día y medio, web actualizada a mano.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">8</div>
+          <div class="tl-content">
+            <h4>Causa Directa 4 — Sin procedimientos ni formación</h4>
+            <p>El personal trabaja sin manuales escritos ni capacitación en control de inventarios <em>(Gerencia D: 4,17 · Almacén D: 4,17)</em>. Causas: no hay manuales (D2: 4,50), aprendizaje por observación (D1: 4,50), sin responsable de TI dedicado (C1: 4,50).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 5 ======= -->
+    <section class="chapter" id="cap5">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">05</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Objetivos y alternativas</div>
+          <h2 class="chapter-title">Árbol de Objetivos y Evaluación de Proyectos Alternativos</h2>
+          <p class="chapter-subtitle">Del problema a la solución: objetivos, acciones y la alternativa que se ejecutará.</p>
+        </div>
+      </div>
+
+      <!-- Árbol de objetivos imagen -->
+      <div class="doc-image-wrap" onclick="openLightbox('archivos/ARBOL DE OBJETIVOS.jpeg', 'Fig. 9 — Árbol de Objetivos de Restock E.I.R.L.')">
+        <div class="doc-label">Figura 9 — Árbol de Objetivos de Restock E.I.R.L.</div>
+        <img src="archivos/ARBOL DE OBJETIVOS.jpeg" alt="Árbol de Objetivos" loading="lazy" style="max-height:600px; object-fit:contain;" />
+        <div class="doc-caption">Árbol de Objetivos — Medios, Objetivo Central y Fines · Haz clic para ampliar</div>
+      </div>
+
+      <div class="section-title">5.1 Árbol de Objetivos — Del Problema al Fin</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nivel</th><th>Árbol de Problemas</th><th>Árbol de Objetivos</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Fin último</strong></td><td>Pérdida de rentabilidad y competitividad</td><td>Rentabilidad y capacidad de crecimiento protegidas</td></tr>
+            <tr><td><strong>Fin indirecto 1</strong></td><td>Pérdidas por mermas y ventas canceladas</td><td>Pérdidas reducidas al mínimo</td></tr>
+            <tr><td><strong>Fin indirecto 2</strong></td><td>Clientes insatisfechos, reputación dañada</td><td>Clientes satisfechos y buena reputación online</td></tr>
+            <tr><td><strong>Fin directo 1</strong></td><td>Desfases stock físico vs. registro</td><td>Stock físico y registro contable coincidentes</td></tr>
+            <tr><td><strong>Fin directo 2</strong></td><td>Mermas y sustracciones detectadas tarde</td><td>Incidentes detectados de inmediato</td></tr>
+            <tr><td><strong>Fin directo 3</strong></td><td>Cancelaciones por falta de stock real</td><td>Ventas online respaldadas por stock real</td></tr>
+            <tr><td><strong>Objetivo central</strong></td><td>Pérdida de trazabilidad y visibilidad</td><td><strong>Trazabilidad y visibilidad en tiempo real del inventario y del almacén</strong></td></tr>
+            <tr><td><strong>Medio 1</strong></td><td>Identificación por vista y memoria</td><td>Cada par identificado y ubicado de forma verificable</td></tr>
+            <tr><td><strong>Medio 2</strong></td><td>Accesos y movimientos sin registro</td><td>Accesos y movimientos con registro</td></tr>
+            <tr><td><strong>Medio 3</strong></td><td>Control manual en hojas separadas</td><td>Inventario controlado y verificado de forma centralizada</td></tr>
+            <tr><td><strong>Medio 4</strong></td><td>Personal sin procedimientos ni formación</td><td>Personal con procedimientos y formación</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">5.3 Proyectos Alternativos</div>
+      <div class="alt-grid">
+        <div class="alt-card selected">
+          <span class="alt-badge">SELECCIONADO</span>
+          <div class="alt-score">13 pts</div>
+          <div class="score-label">Puntaje de evaluación (máx. 15)</div>
+          <h3 style="color:var(--brown-800);margin:0.75rem 0 0.5rem;">Alternativa 1</h3>
+          <p><strong>PDAs rugerizadas + sensores propios</strong></p>
+          <ul style="font-size:0.85rem;color:var(--text-mid);margin-top:0.5rem;">
+            <li>Terminales rugerizadas con lector 2D</li>
+            <li>Sensores IoT y gateway propio con alertas</li>
+            <li>Sin pagos mensuales de vigilancia</li>
+            <li>Registros propios de accesos y movimientos</li>
+          </ul>
+        </div>
+        <div class="alt-card rejected">
+          <span class="alt-badge">Alternativa descartada</span>
+          <div class="alt-score">11 pts</div>
+          <div class="score-label">Puntaje de evaluación (máx. 15)</div>
+          <h3 style="color:var(--brown-800);margin:0.75rem 0 0.5rem;">Alternativa 2</h3>
+          <p><strong>Smartphones + alarma monitoreada por terceros</strong></p>
+          <ul style="font-size:0.85rem;color:var(--text-mid);margin-top:0.5rem;">
+            <li>App de escaneo en celulares del personal</li>
+            <li>Servicio de alarma con suscripción mensual</li>
+            <li>Dependencia de proveedor externo</li>
+            <li>Registros de acceso en manos de tercero</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-title">5.4 Evaluación de Alternativas</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterio</th><th>Alt. 1: PDAs + Sensores</th><th>Alt. 2: Smartphones + Alarma</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Viabilidad técnica</strong></td><td>Alta (3) — PDAs con alta fiabilidad y datos directos a la plataforma</td><td>Media (2) — Escaneo con celular menos fiable; alarma no entrega datos propios</td></tr>
+            <tr><td><strong>Costo total</strong></td><td>Medio (2) — Mayor inversión inicial, sin pagos mensuales de vigilancia</td><td>Medio (2) — Menor inversión inicial, pero suscripción mensual permanente</td></tr>
+            <tr><td><strong>Tiempo de implementación</strong></td><td>Medio (2) — Requiere compra, instalación y calibración</td><td>Corto (3) — Los celulares ya existen y la alarma se contrata</td></tr>
+            <tr><td><strong>Sostenibilidad y adopción</strong></td><td>Alta (3) — Herramientas dedicadas, coherentes con pedido de cambios graduales</td><td>Media (2) — Depende de proveedor externo, obliga a usar celular personal</td></tr>
+            <tr><td><strong>Seguridad y trazabilidad</strong></td><td>Alta (3) — Registros propios que sustentan mermas ante administración y SUNAT</td><td>Media (2) — Registros de acceso dependen de un tercero</td></tr>
+            <tr><td><strong>TOTAL</strong></td><td><strong style="color:#2d7a3a;">13 puntos</strong></td><td>11 puntos</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-label">Conclusión</div>
+        Se selecciona el <strong>Proyecto Alternativo N.º 1</strong> (terminales rugerizadas + sensores propios) al obtener mayor puntaje (13 vs. 11). Es la alternativa técnicamente más sólida, no genera pagos mensuales de vigilancia y deja registros propios para sustentar las mermas.
+      </div>
+
+      <div class="source-note" role="note">
+        <strong>Conciliación financiera pendiente:</strong> el análisis costo-beneficio complementario compara dos alternativas y consigna para la alternativa 1 un CAPEX de S/ 13,500 y un OPEX anual de S/ 3,200. La línea base del capítulo 8 del expediente fija S/ 13,321 y S/ 3,480, respectivamente. Son estimaciones de documentos distintos; no deben sumarse ni presentarse como una única cifra aprobada hasta validar cuál versión rige.
+        El documento de análisis no se incluye en esta versión del sitio.
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 6 ======= -->
+    <section class="chapter" id="cap6">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">06</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Línea base del alcance</div>
+          <h2 class="chapter-title">Línea Base del Alcance del Proyecto (PMBOK)</h2>
+          <p class="chapter-subtitle">EDT/WBS, enunciado del alcance y diccionario de la EDT.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="font-style:normal;font-size:0.88rem;">
+        <div class="callout-label">Marco PMBOK 7</div>
+        Proceso <strong>Planificar la Gestión del Alcance</strong>. Entradas: acta de inicio, registro de interesados, plan de gestión del proyecto. Herramientas: juicio de expertos, análisis de datos, reuniones. Salidas: EDT/WBS, enunciado del alcance y diccionario.
+      </div>
+
+      <div class="section-title">6.1 Enunciado del Alcance del Proyecto</div>
+      <p><strong>Sistema Integral de Control de Inventario Físico, Trazabilidad AIDC 2D y Seguridad Activa para Restock E.I.R.L.</strong></p>
+      <p>El proyecto abarca la implementación de un sistema de control de inventario basado en tecnología AIDC (identificación y captura automática de datos) con trazabilidad mediante códigos DataMatrix, combinado con un sistema de seguridad activa para el almacén. El ámbito incluye la infraestructura de TI, IoT, identificación automática y seguridad física.</p>
+
+      <!-- Páginas del expediente técnico con EDT -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p16.png','Expediente Técnico — Línea Base del Alcance (EDT)')">
+        <div class="doc-label">Expediente Técnico — Capítulo 6: Línea Base del Alcance</div>
+        <img src="assets/images/cap17_full_p16.png" alt="Línea Base del Alcance" loading="lazy" />
+        <div class="doc-caption">Cap. 6 — Enunciado del Alcance y EDT · Haz clic para ampliar</div>
+      </div>
+
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p17.png','Expediente Técnico — EDT/WBS')">
+        <div class="doc-label">Expediente Técnico — EDT/WBS Detallada</div>
+        <img src="assets/images/cap17_full_p17.png" alt="EDT WBS" loading="lazy" />
+        <div class="doc-caption">Estructura de Desglose del Trabajo (EDT/WBS) · Haz clic para ampliar</div>
+      </div>
+
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p18.png','Expediente Técnico — Diccionario de la EDT')">
+        <div class="doc-label">Expediente Técnico — Diccionario de la EDT</div>
+        <img src="assets/images/cap17_full_p18.png" alt="Diccionario EDT" loading="lazy" />
+        <div class="doc-caption">Diccionario de la EDT — Descripción de paquetes de trabajo · Haz clic para ampliar</div>
+      </div>
+
+      <div class="section-title">6.2 Actividades del Proyecto (13 actividades)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cód.</th><th>Actividad</th><th>Predecesora</th><th>Duración</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A1</strong></td><td>Aprobación del plan y emisión de órdenes/contratos TI</td><td>—</td><td>2 sem.</td></tr>
+            <tr><td><strong>A2</strong></td><td>Zonificación del depósito e instalación de señalética</td><td>A1</td><td>2 sem.</td></tr>
+            <tr><td><strong>A3</strong></td><td>Configuración de base de datos centralizada y software COTS</td><td>A1</td><td>3 sem.</td></tr>
+            <tr><td><strong>A4</strong></td><td>Instalación de cerradura biométrica, sensores IoT, CCTV y pedestales EAS</td><td>A1</td><td>3 sem.</td></tr>
+            <tr><td><strong>A5</strong></td><td>Redacción de política Ley 29733, respaldos en la nube y acta de roles TI</td><td>A2</td><td>2 sem.</td></tr>
+            <tr><td><strong>A6</strong></td><td>Adquisición y configuración de impresora térmica y lectores 2D inalámbricos</td><td>A3</td><td>3 sem.</td></tr>
+            <tr><td><strong>A7</strong></td><td>Instalación y pruebas de router 4G de respaldo con conmutación automática</td><td>A3</td><td>2 sem.</td></tr>
+            <tr><td><strong>A8</strong></td><td>Migración de inventario inicial a BD y etiquetado DataMatrix (~500 ítems)</td><td>A2, A4, A6</td><td>4 sem.</td></tr>
+            <tr><td><strong>A9</strong></td><td>Integración y sincronización automática del catálogo en restock.com.pe</td><td>A3, A7</td><td>3 sem.</td></tr>
+            <tr><td><strong>A10</strong></td><td>Elaboración de manuales POE (recepción, estiba, despacho, conteo)</td><td>A5, A6</td><td>3 sem.</td></tr>
+            <tr><td><strong>A11</strong></td><td>Capacitación práctica en sitio y emisión de constancias al personal (E1–E7)</td><td>A8, A10</td><td>3 sem.</td></tr>
+            <tr><td><strong>A12</strong></td><td>Ejecución de marcha blanca (piloto controlado) e informe</td><td>A9, A11</td><td>4 sem.</td></tr>
+            <tr><td><strong>A13</strong></td><td>Despliegue total, reporte de auditoría física final y firma de acta de cierre</td><td>A12</td><td>5 sem.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 7 ======= -->
+    <section class="chapter" id="cap7">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">07</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Línea base del cronograma</div>
+          <h2 class="chapter-title">Línea Base del Cronograma del Proyecto (PMBOK)</h2>
+          <p class="chapter-subtitle">Diagrama de red PDM, ruta crítica y cronograma Gantt a 6 meses.</p>
+        </div>
+      </div>
+
+      <div class="callout" style="font-style:normal;font-size:0.88rem;">
+        <div class="callout-label">Ruta Crítica (Holgura = 0)</div>
+        <strong>INICIO → A1 (2s) → A3 (3s) → A6 (3s) → A8 (4s) → A11 (3s) → A12 (4s) → A13 (5s) → FIN</strong><br/>
+        Duración total: <strong>24 semanas (6 meses)</strong>
+      </div>
+
+      <!-- Diagrama de Red del Expediente -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_page27.png','Fig. 7.1 — Diagrama de Red Ortogonal (PDM) con Ruta Crítica')">
+        <div class="doc-label">Figura 7.1 — Diagrama de Red Ortogonal del Cronograma (PDM)</div>
+        <img src="assets/images/cap17_page27.png" alt="Diagrama de Red PDM" loading="lazy" />
+        <div class="doc-caption">Diagrama de Red PDM con identificación de Ruta Crítica (en rojo) · Haz clic para ampliar</div>
+      </div>
+
+      <!-- Diagrama de Gantt del Expediente -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_page28.png','Fig. 7.2 — Cronograma Maestro (Gantt 24 semanas)')">
+        <div class="doc-label">Figura 7.2 — Cronograma Maestro del Proyecto (Gantt a 24 semanas)</div>
+        <img src="assets/images/cap17_page28.png" alt="Gantt Chart" loading="lazy" />
+        <div class="doc-caption">Diagrama de Gantt — 6 meses de ejecución · Haz clic para ampliar</div>
+      </div>
+
+      <div class="source-note" role="note">
+        <strong>Versiones por conciliar:</strong> el expediente integrado (capítulos 1–7) presenta la línea crítica A1–A13 de 24 semanas. El archivo separado “Cronograma y EDT corregido” usa códigos T01–T23 y una línea base de 18 semanas más 6 semanas de reserva. Se conserva aquí como referencia independiente, no como sustitución silenciosa del cronograma del expediente.
+      </div>
+      <details class="source-appendix">
+        <summary>Ver páginas de la versión corregida (18 semanas + reserva)</summary>
+        <p>Estas imágenes pertenecen a un documento separado y requieren validación contra el expediente integrado. El PDF fuente no se incluye en esta versión del sitio.</p>
+        <div class="doc-image-wrap" onclick="openLightbox('assets/images/cronograma_corrected_p6.png','Cronograma corregido — Diagrama de Gantt, pág. 6')">
+          <div class="doc-label">Versión corregida — Diagrama de Gantt (Pág. 6)</div>
+          <img src="assets/images/cronograma_corrected_p6.png" alt="Diagrama de Gantt de la versión corregida" loading="lazy" />
+          <div class="doc-caption">Plan de 24 semanas con actividades y códigos T · Haz clic para ampliar</div>
+        </div>
+        <div class="doc-image-wrap" onclick="openLightbox('assets/images/cronograma_corrected_p7.png','Cronograma corregido — Línea base, pág. 7')">
+          <div class="doc-label">Versión corregida — Línea base del cronograma (Pág. 7)</div>
+          <img src="assets/images/cronograma_corrected_p7.png" alt="Línea base de 18 semanas más 6 semanas de reserva" loading="lazy" />
+          <div class="doc-caption">Línea base de 18 semanas más 6 de reserva · Haz clic para ampliar</div>
+        </div>
+      </details>
+
+      <div class="section-title">7.4 Análisis de Holguras</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Actividad</th><th>Descripción</th><th>Holgura</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>A1, A3, A6, A8, A11, A12, A13</td><td>Ruta crítica</td><td>0 semanas</td><td style="color:#c0392b;">Crítica</td></tr>
+            <tr><td>A2 → A5 → A10</td><td>Infraestructura física y señalética</td><td>2–4 semanas</td><td style="color:#f39c12;">Con holgura</td></tr>
+            <tr><td>A4</td><td>Cerradura biométrica, sensores y CCTV</td><td>2–4 semanas</td><td style="color:#f39c12;">Con holgura</td></tr>
+            <tr><td>A7, A9</td><td>Router 4G e integración web</td><td>2–3 semanas</td><td style="color:#f39c12;">Con holgura</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======= CAPÍTULO 8 ======= -->
+    <section class="chapter" id="cap8">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">08</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Línea base de costos</div>
+          <h2 class="chapter-title">Línea Base de los Costos del Proyecto</h2>
+          <p class="chapter-subtitle">Presupuesto total, desglose por actividad y flujo de desembolso mensual.</p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box accent-box">
+          <span class="n">S/ 13,321</span>
+          <span class="l">presupuesto total con contingencia</span>
+        </div>
+        <div class="stat-box">
+          <span class="n">S/ 12,110</span>
+          <span class="l">costos directos (CAPEX)</span>
+        </div>
+        <div class="stat-box accent-box">
+          <span class="n">S/ 1,211</span>
+          <span class="l">contingencia (10%)</span>
+        </div>
+        <div class="stat-box">
+          <span class="n">S/ 3,480</span>
+          <span class="l">OPEX anual (S/290/mes)</span>
+        </div>
+      </div>
+      <p class="source-note" role="note">Cifras estimadas en soles, sin IGV y pendientes de aprobación por Gerencia, según la línea base del capítulo 8. El PDF fuente no se incluye en esta versión del sitio.</p>
+
+      <!-- Páginas del Cap 8 PDF -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page1.png','Cap. 8 — Línea Base de Costos · Pág. 1')">
+        <div class="doc-label">Cap. 8 — Línea Base de Costos (Pág. 1 — Resumen)</div>
+        <img src="assets/images/cap8_page1.png" alt="Costos pág 1" loading="lazy" />
+        <div class="doc-caption">Resumen de costos del proyecto · Haz clic para ampliar</div>
+      </div>
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page2.png','Cap. 8 — Desglose por Actividad')">
+        <div class="doc-label">Cap. 8 — Desglose de Presupuesto por Actividad</div>
+        <img src="assets/images/cap8_page2.png" alt="Costos desglose" loading="lazy" />
+        <div class="doc-caption">Desglose del presupuesto por actividad con contingencia · Haz clic para ampliar</div>
+      </div>
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page3.png','Cap. 8 — Presupuesto Detallado')">
+        <div class="doc-label">Cap. 8 — Presupuesto Detallado (ítems individuales)</div>
+        <img src="assets/images/cap8_page3.png" alt="Costos detalle" loading="lazy" />
+        <div class="doc-caption">Presupuesto detallado — ítems, cantidades y precios unitarios · Haz clic para ampliar</div>
+      </div>
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page4.png','Cap. 8 — Rango de Estimación')">
+        <div class="doc-label">Cap. 8 — Qué tan seguras son las cifras (PERT)</div>
+        <img src="assets/images/cap8_page4.png" alt="Costos PERT" loading="lazy" />
+        <div class="doc-caption">Análisis PERT y rango de estimación · Haz clic para ampliar</div>
+      </div>
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page5.png','Cap. 8 — Flujo de Desembolso Mensual')">
+        <div class="doc-label">Cap. 8 — Flujo de Desembolso Mensual (Mar–Jun 2027)</div>
+        <img src="assets/images/cap8_page5.png" alt="Costos flujo" loading="lazy" />
+        <div class="doc-caption">Flujo de caja del proyecto — acumulado por mes · Haz clic para ampliar</div>
+      </div>
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page6.png','Cap. 8 — Control de Costos y PMBOK')">
+        <div class="doc-label">Cap. 8 — Control de Costos y Entradas/Herramientas/Salidas PMBOK</div>
+        <img src="assets/images/cap8_page6.png" alt="Costos PMBOK" loading="lazy" />
+        <div class="doc-caption">Proceso PMBOK de gestión de costos · Haz clic para ampliar</div>
+      </div>
+
+      <div class="section-title">8.1 Ejemplos de costos por actividad (extracto)</div>
+      <p>La tabla muestra solo algunas actividades; no representa el presupuesto completo ni debe sumarse al total como si fuera el desglose íntegro.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Actividad</th><th>Qué se compra / hace</th><th>Costo (S/)</th><th>Contingencia 10% (S/)</th><th>Presupuesto (S/)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A5</strong></td><td>Política Ley 29733, respaldos en nube, roles y contraseñas</td><td>800</td><td>80</td><td>880</td></tr>
+            <tr><td><strong>A6</strong></td><td>2 lectores 2D inalámbricos e impresora térmica</td><td>2,140</td><td>214</td><td>2,354</td></tr>
+            <tr><td><strong>A7</strong></td><td>Router 4G de respaldo</td><td>350</td><td>35</td><td>385</td></tr>
+            <tr><td><strong>A8</strong></td><td>Levantamiento y etiquetado de ~500 ítems (6 persona-días a S/85 + etiquetas)</td><td>710</td><td>71</td><td>781</td></tr>
+            <tr><td><strong>A9</strong></td><td>Conector hacia restock.com.pe</td><td>300</td><td>30</td><td>330</td></tr>
+            <tr><td><strong>A10</strong></td><td>Manuales POE</td><td>200</td><td>20</td><td>220</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">8.4 Flujo de Desembolso (Mar–Jun 2027)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto (S/)</th><th>Mar-2027</th><th>Abr-2027</th><th>May-2027</th><th>Jun-2027</th><th>Total</th></tr></thead>
+          <tbody>
+            <tr><td>Costo EDT mensual</td><td>3,939</td><td>6,761</td><td>1,130</td><td>280</td><td><strong>12,110</strong></td></tr>
+            <tr><td>Costo EDT acumulado</td><td>3,939</td><td>10,700</td><td>11,830</td><td>12,110</td><td>12,110</td></tr>
+            <tr><td>Con contingencia, mensual</td><td>4,333</td><td>7,437</td><td>1,243</td><td>308</td><td><strong>13,321</strong></td></tr>
+            <tr><td>Con contingencia, acumulado</td><td>4,333</td><td>11,770</td><td>13,013</td><td>13,321</td><td>13,321</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="font-style:normal;font-size:0.88rem;">
+        <div class="callout-label">Control de Costos</div>
+        <strong>Rango de estimación:</strong> de −5% a +10% por actividad. La contingencia de 10% cubre el extremo alto.<br/>
+        <strong>OPEX:</strong> S/3,480 al año (S/290 al mes). Empieza con la marcha blanca y no forma parte del presupuesto del proyecto.<br/>
+        <strong>Financiamiento:</strong> Recursos propios (por confirmar con Gerencia). Cotizaciones en soles con precio fijo.<br/>
+        <strong>Informe:</strong> Reporte quincenal a Gerencia con costo planificado, ejecutado y ganado, CPI, SPI y uso de la contingencia.
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <strong>Expediente Técnico de Proyecto TI — Restock E.I.R.L.</strong><br/>
+      Sistema Integral de Control de Inventario Físico, Trazabilidad AIDC 2D y Seguridad Activa<br/>
+      <br/>
+      Universidad Nacional Tecnológica de Lima Sur (UNTELS) · Ingeniería de Sistemas<br/>
+      Formulación y Evaluación de Proyectos de TI · Noviembre 2026<br/>
+      <br/>
+      Equipo: Garibay Salazar Claudia · Correa Cardenas Piero · Romero Flores Sebasthian · Barrios Fernandez Victor Joel · De la Torre Zuñiga Daniela
+    </footer>
+
+  </main>
+</div>
+
+<!-- BACK TO TOP -->
+<div class="back-top" id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+  // ===== SIDEBAR TOGGLE =====
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const isOpen = sidebar.classList.toggle('open');
+    document.getElementById('ham-btn').setAttribute('aria-expanded', String(isOpen));
+  }
+
+  // ===== NAV =====
+  function navTo(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const idx = ['portada','cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8'].indexOf(id);
+      if (idx >= 0) document.querySelectorAll('.nav-item')[idx].classList.add('active');
+      if (window.innerWidth <= 900) {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('ham-btn').setAttribute('aria-expanded', 'false');
+      }
+    }
+  }
+
+  // ===== SCROLL PROGRESS + ACTIVE NAV =====
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const prog = (window.scrollY / docH) * 100;
+    document.getElementById('rp-bar').style.width = prog + '%';
+
+    const bt = document.getElementById('back-top');
+    bt.classList.toggle('visible', window.scrollY > 400);
+
+    // Update active nav based on scroll position
+    const sections = ['portada','cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8'];
+    let current = 'portada';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 80) current = id;
+    });
+    document.querySelectorAll('.nav-item').forEach((n, i) => {
+      const active = sections[i] === current;
+      n.classList.toggle('active', active);
+      if (active) n.setAttribute('aria-current', 'location');
+      else n.removeAttribute('aria-current');
+    });
+  });
+
+  // ===== ACCORDION =====
+  function toggleAcc(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.acc-body').forEach(b => {
+      b.classList.remove('open');
+      b.setAttribute('aria-hidden', 'true');
+    });
+    document.querySelectorAll('.acc-header').forEach(h => {
+      h.classList.remove('open');
+      h.setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      body.classList.add('open');
+      header.classList.add('open');
+      body.setAttribute('aria-hidden', 'false');
+      header.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  // ===== LIGHTBOX =====
+  function openLightbox(src, caption) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = caption || '';
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (!e || e.target !== document.getElementById('lb-img')) {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('active');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  document.querySelectorAll('.nav-item, .hamburger, .acc-header, .evidence-card[onclick^="openLightbox"], .doc-image-wrap[onclick^="openLightbox"]').forEach(el => {
+    if (el.matches('.evidence-card, .doc-image-wrap')) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      const image = el.querySelector('img');
+      if (image && image.alt) el.setAttribute('aria-label', `Ampliar imagen: ${image.alt}`);
+    }
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        el.click();
+      }
+    });
+  });
+  document.querySelectorAll('.acc-body').forEach(body => body.setAttribute('aria-hidden', 'true'));
+  document.querySelector('.nav-item.active').setAttribute('aria-current', 'location');
+
+  // Simple scroll-based animation for bars
+  const barObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const target = bar.getAttribute('data-width') || bar.style.width;
+        bar.style.width = target;
+        barObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.likert-bar').forEach(bar => {
+    const w = bar.style.width;
+    bar.setAttribute('data-width', w);
+    bar.style.width = '0';
+    barObserver.observe(bar);
+  });
+</script>
+</body>
+</html>
