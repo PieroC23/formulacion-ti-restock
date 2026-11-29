@@ -2,3 +2,19 @@
 /archivos/*
 !/archivos/ANALISIS DE PROBLEMA.jpeg
 !/archivos/ARBOL DE OBJETIVOS.jpeg
+/assets/images/*
+!/assets/images/cap17_full_p3.png
+!/assets/images/cap17_full_p16.png
+!/assets/images/cap17_full_p17.png
+!/assets/images/cap17_full_p18.png
+!/assets/images/cap17_full_p22.png
+!/assets/images/cap17_page27.png
+!/assets/images/cap17_page28.png
+!/assets/images/cap8_page1.png
+!/assets/images/cap8_page2.png
+!/assets/images/cap8_page3.png
+!/assets/images/cap8_page4.png
+!/assets/images/cap8_page5.png
+!/assets/images/cap8_page6.png
+!/assets/images/cronograma_corrected_p6.png
+!/assets/images/cronograma_corrected_p7.png
