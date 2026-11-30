@@ -482,7 +482,7 @@
       color: var(--text-mid);
     }
 
-    /* ===== DOC IMAGE (full page from PDF) ===== */
+    /* ===== ORIGINAL SOURCE GRAPHICS ===== */
     .doc-image-wrap {
       margin: 1.5rem 0;
       border-radius: var(--radius);
@@ -1098,13 +1098,6 @@
         </div>
       </div>
 
-      <!-- Documento del expediente (página con organigrama) -->
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p3.png','Fig. 2 — Organigrama Restock E.I.R.L.')">
-        <div class="doc-label">Expediente Técnico — Organigrama de la empresa</div>
-        <img src="assets/images/cap17_full_p3.png" alt="Organigrama Restock" loading="lazy" />
-        <div class="doc-caption">Fig. 2 — Organigrama de Restock E.I.R.L. · Haz clic para ampliar</div>
-      </div>
-
       <div class="section-title">2.3 Levantamiento de Información: Entrevistas por perfil</div>
       <p>Se aplicaron dos instrumentos a los cuatro perfiles de la empresa: una <strong>entrevista semi-estructurada</strong> (presencial, 20–30 min) y un <strong>cuestionario Likert</strong> (escala 1–5). Las entrevistas se realizaron del 14 al 26 de setiembre de 2026; los cuestionarios del 28 de setiembre al 2 de octubre de 2026.</p>
 
@@ -1112,6 +1105,34 @@
         <strong>Nota de validación:</strong> el documento de contenido para la web indica que los resultados de entrevistas y cuestionarios son simulados para el diseño y deben reemplazarse por datos reales antes de entregar. Por ello, las citas y cifras de esta sección son material de referencia, no resultados verificados.
         El libro de respuestas original no se incluye en esta versión del sitio.
       </div>
+
+      <details class="source-appendix">
+        <summary>Ficha metodológica del instrumento de entrevista (contenido del Word)</summary>
+        <p>El instrumento está planteado como un diagnóstico situacional del estado actual (AS-IS), no como una evaluación del desempeño del personal ni como una recomendación tecnológica anticipada. Las preguntas buscan hechos, frecuencias, tiempos, roles y experiencias recientes con un tono conversacional y no punitivo.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Parámetro</th><th>Detalle</th></tr></thead>
+            <tbody>
+              <tr><td>Modalidad</td><td>Presencial, individual o en parejas operativas</td></tr>
+              <tr><td>Duración estimada</td><td>20 a 30 minutos por sesión</td></tr>
+              <tr><td>Registro</td><td>Audio con consentimiento y libreta de notas de campo</td></tr>
+              <tr><td>Periodo</td><td>14 al 26 de setiembre de 2026</td></tr>
+              <tr><td>Locaciones</td><td>Oficina de dirección, área de almacén y piso de ventas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Perfil</th><th>Dimensiones exploradas</th></tr></thead>
+            <tbody>
+              <tr><td>Gerencia y administración (E1–E2)</td><td>Mermas, pérdidas, pedidos online cancelados, custodia, hojas de cálculo, conciliación, abastecimiento y gestión del cambio.</td></tr>
+              <tr><td>Almacén e inventarios (E3–E4)</td><td>Recepción, ubicación, búsqueda, discrepancias, conteos, confusión de modelos/tallas, accesos, cuellos de botella y procedimientos.</td></tr>
+              <tr><td>Ventas y tienda (E5–E6)</td><td>Confirmación de existencias, ventas perdidas, coordinación entre canales, reclamos, errores de despacho y comunicación interna.</td></tr>
+              <tr><td>Marketing y comercio electrónico (E7)</td><td>Sincronización web, promociones, validación de pedidos, respaldos, protección de datos, soporte y conectividad.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       <div class="accordion">
         <!-- Entrevista 1 -->
@@ -1415,13 +1436,6 @@
         <div class="doc-caption">Árbol de Problemas — Causas, Problema Central y Efectos · Haz clic para ampliar</div>
       </div>
 
-      <!-- Imagen del expediente técnico (página con árbol) -->
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p22.png','Árbol de Problemas — Expediente Técnico')">
-        <div class="doc-label">Expediente Técnico — Árbol de Problemas (detalle)</div>
-        <img src="assets/images/cap17_full_p22.png" alt="Árbol de Problemas Expediente" loading="lazy" />
-        <div class="doc-caption">Árbol de Problemas — vista del expediente técnico · Haz clic para ampliar</div>
-      </div>
-
       <div class="section-title">4.2 Detalle por Nivel con Evidencia</div>
 
       <div class="timeline">
@@ -1577,8 +1591,74 @@
 
       <div class="source-note" role="note">
         <strong>Conciliación financiera pendiente:</strong> el análisis costo-beneficio complementario compara dos alternativas y consigna para la alternativa 1 un CAPEX de S/ 13,500 y un OPEX anual de S/ 3,200. La línea base del capítulo 8 del expediente fija S/ 13,321 y S/ 3,480, respectivamente. Son estimaciones de documentos distintos; no deben sumarse ni presentarse como una única cifra aprobada hasta validar cuál versión rige.
-        El documento de análisis no se incluye en esta versión del sitio.
       </div>
+      <details class="source-appendix">
+        <summary>Ver análisis costo-beneficio complementario (contenido del Word)</summary>
+        <p>Este análisis Word compara PDAs rugerizadas con sensores propios frente a smartphones personales con alarma monitoreada. Sus cifras y alternativas no coinciden plenamente con la alternativa de tres opciones del expediente principal; se muestran como fuente complementaria pendiente de conciliación, no como presupuesto aprobado.</p>
+        <div class="section-title">Premisas y valor en riesgo</div>
+        <ul>
+          <li>Utilidad operativa mensual estimada: S/ 40,000.</li>
+          <li>Mermas físicas no ubicadas: S/ 20,000 anuales, equivalentes a unos 28 pares de alto valor sin explicación.</li>
+          <li>Margen perdido por pedidos online cancelados: S/ 20,000 anuales (9–12 cancelaciones mensuales y ticket promedio de S/ 780).</li>
+          <li>Valor en riesgo recuperable estimado: S/ 40,000 al año. El documento también estima conteos bimestrales de día y medio para cuatro personas y dos días mensuales para el cierre contable.</li>
+        </ul>
+        <div class="section-title">Comparación de inversión y operación</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concepto</th><th>Alt. 1 · PDAs + sensores propios</th><th>Alt. 2 · Smartphones + alarma externa</th></tr></thead>
+            <tbody>
+              <tr><td>Dispositivos de captura</td><td>S/ 3,600 · dos PDAs industriales con lector 1D/2D</td><td>S/ 0 · reutiliza teléfonos personales</td></tr>
+              <tr><td>Seguridad física e IoT</td><td>S/ 1,800 · sensores y gateway propio</td><td>S/ 900 · instalación y equipos en comodato</td></tr>
+              <tr><td>Etiquetado e infraestructura</td><td>S/ 1,400</td><td>S/ 1,400</td></tr>
+              <tr><td>Software cloud, base de datos y ETL</td><td>S/ 5,500</td><td>S/ 5,500</td></tr>
+              <tr><td>Capacitación y gestión del cambio</td><td>S/ 1,200</td><td>S/ 1,200</td></tr>
+              <tr><td><strong>CAPEX</strong></td><td><strong>S/ 13,500</strong></td><td><strong>S/ 9,000</strong></td></tr>
+              <tr><td>Hosting y respaldos</td><td>S/ 1,800/año</td><td>S/ 1,800/año</td></tr>
+              <tr><td>Mantenimiento y consumibles</td><td>S/ 1,400/año</td><td>S/ 1,400/año</td></tr>
+              <tr><td>Monitoreo externo</td><td>S/ 0/año</td><td>S/ 3,600/año</td></tr>
+              <tr><td><strong>OPEX anual</strong></td><td><strong>S/ 3,200</strong></td><td><strong>S/ 6,800</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-title">Beneficios anuales estimados en el Word</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Beneficio estimado</th><th>Alt. 1</th><th>Alt. 2</th></tr></thead>
+            <tbody>
+              <tr><td>Reducción de mermas</td><td>85% · S/ 17,000/año</td><td>60% · S/ 12,000/año</td></tr>
+              <tr><td>Recuperación del margen de ventas online</td><td>80% · S/ 16,000/año</td><td>65% · S/ 13,000/año</td></tr>
+              <tr><td>Ahorro de horas de trabajo</td><td>S/ 4,000/año</td><td>S/ 2,500/año</td></tr>
+              <tr><td><strong>Beneficio tangible anual</strong></td><td><strong>S/ 37,000</strong></td><td><strong>S/ 27,500</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-title">Flujo neto a tres años e indicadores reportados</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Alternativa</th><th>Año 0</th><th>Año 1</th><th>Año 2</th><th>Año 3</th><th>Acumulado</th></tr></thead>
+            <tbody>
+              <tr><td>Alt. 1 · beneficios</td><td>S/ 0</td><td>+S/ 37,000</td><td>+S/ 37,000</td><td>+S/ 37,000</td><td>+S/ 111,000</td></tr>
+              <tr><td>Alt. 1 · costos</td><td>−S/ 13,500</td><td>−S/ 3,200</td><td>−S/ 3,200</td><td>−S/ 3,200</td><td>−S/ 23,100</td></tr>
+              <tr><td><strong>Alt. 1 · flujo neto</strong></td><td><strong>−S/ 13,500</strong></td><td><strong>+S/ 33,800</strong></td><td><strong>+S/ 33,800</strong></td><td><strong>+S/ 33,800</strong></td><td><strong>+S/ 87,900</strong></td></tr>
+              <tr><td>Alt. 2 · beneficios</td><td>S/ 0</td><td>+S/ 27,500</td><td>+S/ 27,500</td><td>+S/ 27,500</td><td>+S/ 82,500</td></tr>
+              <tr><td>Alt. 2 · costos</td><td>−S/ 9,000</td><td>−S/ 6,800</td><td>−S/ 6,800</td><td>−S/ 6,800</td><td>−S/ 29,400</td></tr>
+              <tr><td><strong>Alt. 2 · flujo neto</strong></td><td><strong>−S/ 9,000</strong></td><td><strong>+S/ 20,700</strong></td><td><strong>+S/ 20,700</strong></td><td><strong>+S/ 20,700</strong></td><td><strong>+S/ 53,100</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador del análisis Word</th><th>Alt. 1</th><th>Alt. 2</th></tr></thead>
+            <tbody>
+              <tr><td>Periodo de recuperación</td><td>~4.8 meses</td><td>~5.2 meses</td></tr>
+              <tr><td>ROI a tres años</td><td>651%</td><td>590%</td></tr>
+              <tr><td>Relación beneficio/costo</td><td>2.80</td><td>2.41</td></tr>
+              <tr><td>Beneficio económico neto a tres años</td><td>S/ 87,900</td><td>S/ 53,100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>La conclusión del Word favorece la alternativa 1 por los beneficios y ahorros calculados en ese documento. La diferencia de CAPEX/OPEX, el método de puntuación y la configuración técnica deben conciliarse con la línea base oficial antes de tratar esa conclusión como decisión final.</p>
+      </details>
     </section>
 
     <!-- ======= CAPÍTULO 6 ======= -->
@@ -1601,24 +1681,61 @@
       <p><strong>Mejora del control de inventario y la seguridad del almacén de Restock E.I.R.L. mediante trazabilidad 2D y monitoreo IoT</strong></p>
       <p>El proyecto abarca la implementación de un sistema de control de inventario basado en tecnología AIDC (identificación y captura automática de datos) con trazabilidad mediante códigos DataMatrix, combinado con un sistema de seguridad activa para el almacén. El ámbito incluye la infraestructura de TI, IoT, identificación automática y seguridad física.</p>
 
-      <!-- Páginas del expediente técnico con EDT -->
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p16.png','Expediente Técnico — Línea Base del Alcance (EDT)')">
-        <div class="doc-label">Expediente Técnico — Capítulo 6: Línea Base del Alcance</div>
-        <img src="assets/images/cap17_full_p16.png" alt="Línea Base del Alcance" loading="lazy" />
-        <div class="doc-caption">Cap. 6 — Enunciado del Alcance y EDT · Haz clic para ampliar</div>
-      </div>
-
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p17.png','Expediente Técnico — EDT/WBS')">
-        <div class="doc-label">Expediente Técnico — EDT/WBS Detallada</div>
-        <img src="assets/images/cap17_full_p17.png" alt="EDT WBS" loading="lazy" />
-        <div class="doc-caption">Estructura de Desglose del Trabajo (EDT/WBS) · Haz clic para ampliar</div>
-      </div>
-
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_full_p18.png','Expediente Técnico — Diccionario de la EDT')">
-        <div class="doc-label">Expediente Técnico — Diccionario de la EDT</div>
-        <img src="assets/images/cap17_full_p18.png" alt="Diccionario EDT" loading="lazy" />
-        <div class="doc-caption">Diccionario de la EDT — Descripción de paquetes de trabajo · Haz clic para ampliar</div>
-      </div>
+      <details class="source-appendix">
+        <summary>Ver alcance detallado, criterios de aceptación y entregables</summary>
+        <div class="section-title">Criterios de aceptación</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Resultado</th><th>Criterio definido en el expediente</th></tr></thead>
+            <tbody>
+              <tr><td>Exactitud del inventario</td><td>Al menos 99% en la auditoría de cierre; máximo 3 pares de desviación justificada sobre el lote regular.</td></tr>
+              <tr><td>Consulta y ubicación</td><td>Disponibilidad y ubicación de un par en menos de 10 segundos; extracción en almacén en menos de 2 minutos con coordenadas Pasillo-Estante-Nivel.</td></tr>
+              <tr><td>Accesos</td><td>Bitácora digital del 100% de aperturas con usuario, fecha y hora; alertas push a Gerencia ante accesos fuera de horario.</td></tr>
+              <tr><td>Catálogo web</td><td>Sincronización automática de stock con desfase máximo de 5 minutos tras una venta en tienda.</td></tr>
+              <tr><td>Continuidad de red</td><td>Conmutación automática a 4G en menos de 30 segundos ante la caída del enlace principal.</td></tr>
+              <tr><td>Adopción y operación</td><td>Capacitación práctica aprobada por los 7 colaboradores y POE aplicados sin interrumpir la atención comercial.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-title">Entregables principales</div>
+        <ul>
+          <li><strong>Gestión y planificación:</strong> línea base aprobada (alcance, EDT y cronograma), órdenes/contratos con proveedores e informes quincenales.</li>
+          <li><strong>Infraestructura y seguridad:</strong> almacén señalizado; cerradura biométrica/RFID; sensores IoT con alertas; CCTV de 4 cámaras IP con NVR; pedestales EAS y hard tags.</li>
+          <li><strong>Plataforma y trazabilidad:</strong> base de datos configurada y migrada; impresora térmica; 2 lectores 2D; unos 500 ítems etiquetados con DataMatrix; conector a restock.com.pe y router 4G de respaldo.</li>
+          <li><strong>Procesos y gobernanza:</strong> manuales POE, política de datos personales, respaldos automáticos, designación de responsable TI, soporte externo y constancias de capacitación.</li>
+          <li><strong>Cierre:</strong> informe de pruebas y piloto, auditoría física final, dossier de garantías y acta de aceptación firmada por Gerencia.</li>
+        </ul>
+        <div class="section-title">Supuestos, restricciones y exclusiones</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Detalle del expediente</th></tr></thead>
+            <tbody>
+              <tr><td>Supuestos</td><td>Aprobación del CAPEX de S/ 13,321 sin IGV; proveedor entrega equipos dentro de las primeras 5 semanas; participación de los 7 colaboradores; catálogo web admite conector/API o importación; hay cobertura 4G en el local.</td></tr>
+              <tr><td>Restricciones</td><td>Máximo S/ 13,321 de inversión y S/ 3,480 anuales de OPEX; plazo de 24 semanas; instalaciones y migración sin cerrar la tienda; espacio limitado; registro operativo de lectura rápida, sin formularios extensos.</td></tr>
+              <tr><td>Fuera de alcance</td><td>Desarrollo de ERP propio; pasarela de pago o e-commerce transaccional; obras civiles y ampliación; smartphones corporativos; central de monitoreo externa recurrente o vigilantes adicionales; gestión tributaria y facturación electrónica avanzada.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-title">Diccionario EDT: paquetes de trabajo seleccionados</div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Código</th><th>Entregable</th><th>Responsable</th><th>Verificación</th></tr></thead>
+            <tbody>
+              <tr><td>1.1.1.1</td><td>Línea base aprobada de alcance, EDT y cronograma</td><td>Jefe de Proyecto / E1</td><td>Acta firmada por Gerencia</td></tr>
+              <tr><td>1.1.2.1</td><td>Órdenes de compra y contratos TI</td><td>E1 / Contador (E2)</td><td>Dentro del CAPEX autorizado</td></tr>
+              <tr><td>1.2.1.1</td><td>Almacén zonificado con plano y señalética</td><td>Jefe de Almacén (E3)</td><td>100% de ubicaciones codificadas</td></tr>
+              <tr><td>1.2.2.1</td><td>Cerradura biométrica/RFID y sensores IoT con alertas</td><td>Proveedor (X3) / E1</td><td>Bitácora del 100% de accesos y alerta configurada</td></tr>
+              <tr><td>1.2.3.1</td><td>CCTV de 4 cámaras/NVR y dispositivos EAS</td><td>Proveedor (X3) / E5</td><td>Video continuo y prueba de alarma</td></tr>
+              <tr><td>1.3.1.1</td><td>Base transaccional COTS, catálogo y saldos migrados</td><td>Proveedor (X3) / E2</td><td>Sin versiones duplicadas y conciliación inicial</td></tr>
+              <tr><td>1.3.2.1</td><td>Impresora, 2 lectores 2D y ~500 productos con DataMatrix</td><td>E3 / Auxiliar (E4)</td><td>Lectura instantánea y sin confusión de productos</td></tr>
+              <tr><td>1.3.3.1</td><td>Actualización web y router 4G en failover</td><td>Marketing (E7) / X3</td><td>Stock web ≤5 min; failover &lt;30 s</td></tr>
+              <tr><td>1.4.1.1–1.4.3.1</td><td>Manuales POE, política de datos y actas de capacitación</td><td>Equipo TI / E3 / E5 / E1</td><td>Documentos aprobados y 100% del personal capacitado</td></tr>
+              <tr><td>1.5.1.1</td><td>Informe de pruebas integrales y piloto de 4 semanas</td><td>Jefe de Proyecto / E5</td><td>Informe firmado sin incidencias críticas pendientes</td></tr>
+              <tr><td>1.5.3.1</td><td>Auditoría final, garantías y acta de aceptación</td><td>Gerente General (E1)</td><td>Exactitud ≥99% y acta firmada</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
 
       <div class="section-title">6.2 Actividades del Proyecto (13 actividades)</div>
       <div class="table-wrap">
@@ -1660,17 +1777,17 @@
         Duración total: <strong>24 semanas (6 meses)</strong>
       </div>
 
-      <!-- Diagrama de Red del Expediente -->
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_page27.png','Fig. 7.1 — Diagrama de Red Ortogonal (PDM) con Ruta Crítica')">
+      <!-- Gráfico original extraído del PDF fuente -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_p27_img1.png','Fig. 7.1 — Diagrama de Red Ortogonal (PDM) con Ruta Crítica')">
         <div class="doc-label">Figura 7.1 — Diagrama de Red Ortogonal del Cronograma (PDM)</div>
-        <img src="assets/images/cap17_page27.png" alt="Diagrama de Red PDM" loading="lazy" />
+        <img src="assets/images/cap17_p27_img1.png" alt="Diagrama de red PDM extraído del expediente, con la ruta crítica destacada" loading="lazy" />
         <div class="doc-caption">Diagrama de Red PDM con identificación de Ruta Crítica (en rojo) · Haz clic para ampliar</div>
       </div>
 
-      <!-- Diagrama de Gantt del Expediente -->
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_page28.png','Fig. 7.2 — Cronograma Maestro (Gantt 24 semanas)')">
+      <!-- Gráfico original extraído del PDF fuente -->
+      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap17_p28_img1.png','Fig. 7.2 — Cronograma Maestro (Gantt 24 semanas)')">
         <div class="doc-label">Figura 7.2 — Cronograma Maestro del Proyecto (Gantt a 24 semanas)</div>
-        <img src="assets/images/cap17_page28.png" alt="Gantt Chart" loading="lazy" />
+        <img src="assets/images/cap17_p28_img1.png" alt="Diagrama de Gantt original del expediente con calendario de 24 semanas" loading="lazy" />
         <div class="doc-caption">Diagrama de Gantt — 6 meses de ejecución · Haz clic para ampliar</div>
       </div>
 
@@ -1679,17 +1796,25 @@
       </div>
       <details class="source-appendix">
         <summary>Ver páginas de la versión corregida (18 semanas + reserva)</summary>
-        <p>Estas imágenes pertenecen a un documento separado y requieren validación contra el expediente integrado. El PDF fuente no se incluye en esta versión del sitio.</p>
-        <div class="doc-image-wrap" onclick="openLightbox('assets/images/cronograma_corrected_p6.png','Cronograma corregido — Diagrama de Gantt, pág. 6')">
-          <div class="doc-label">Versión corregida — Diagrama de Gantt (Pág. 6)</div>
-          <img src="assets/images/cronograma_corrected_p6.png" alt="Diagrama de Gantt de la versión corregida" loading="lazy" />
-          <div class="doc-caption">Plan de 24 semanas con actividades y códigos T · Haz clic para ampliar</div>
+        <p>El documento separado propone una línea base de 18 semanas (S1–S18) y una reserva de 6 semanas (S19–S24), con 23 actividades T01–T23. Esta versión no reemplaza el cronograma integrado de 24 semanas; ambas requieren conciliación.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Código</th><th>Actividad de la versión corregida</th></tr></thead>
+            <tbody>
+              <tr><td>T01</td><td>Elaborar EDT, cronograma y línea base del cronograma</td></tr>
+              <tr><td>T02</td><td>Comprar equipos y servicios</td></tr>
+              <tr><td>T03</td><td>Conteo general y depuración del inventario base</td></tr>
+              <tr><td>T04–T05</td><td>Zonificar y señalizar el almacén; etiquetar productos con DataMatrix</td></tr>
+              <tr><td>T06–T08</td><td>Elegir y configurar el software; migrar datos desde Excel</td></tr>
+              <tr><td>T09–T11</td><td>Instalar lectores e impresora; integrar web e Instagram; probar funciones</td></tr>
+              <tr><td>T12–T14</td><td>Instalar cerradura/sensores, EAS y cámaras IP/NVR</td></tr>
+              <tr><td>T15–T17</td><td>Crear POE, capacitar a E1–E7 y asignar coordinación/soporte TI</td></tr>
+              <tr><td>T18–T20</td><td>Configurar router 4G, respaldos y política de datos; ejecutar piloto paralelo</td></tr>
+              <tr><td>T21–T23</td><td>Validar indicadores, estabilizar y cerrar con aceptación/lecciones aprendidas</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="doc-image-wrap" onclick="openLightbox('assets/images/cronograma_corrected_p7.png','Cronograma corregido — Línea base, pág. 7')">
-          <div class="doc-label">Versión corregida — Línea base del cronograma (Pág. 7)</div>
-          <img src="assets/images/cronograma_corrected_p7.png" alt="Línea base de 18 semanas más 6 semanas de reserva" loading="lazy" />
-          <div class="doc-caption">Línea base de 18 semanas más 6 de reserva · Haz clic para ampliar</div>
-        </div>
+        <p>El documento indica 14 actividades críticas de 23, nueve hitos y seguimiento semanal; la reserva se libera con autorización de Gerencia.</p>
       </details>
 
       <div class="section-title">7.4 Análisis de Holguras</div>
@@ -1735,57 +1860,121 @@
           <span class="l">OPEX anual (S/290/mes)</span>
         </div>
       </div>
-      <p class="source-note" role="note">Cifras estimadas en soles, sin IGV y pendientes de aprobación por Gerencia, según la línea base del capítulo 8. El PDF fuente no se incluye en esta versión del sitio.</p>
+      <p class="source-note" role="note">Cifras estimadas en soles, sin IGV y pendientes de aprobación por Gerencia, según la línea base del capítulo 8. El resumen y los cuadros siguientes transcriben el contenido del documento fuente.</p>
 
-      <!-- Páginas del Cap 8 PDF -->
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page1.png','Cap. 8 — Línea Base de Costos · Pág. 1')">
-        <div class="doc-label">Cap. 8 — Línea Base de Costos (Pág. 1 — Resumen)</div>
-        <img src="assets/images/cap8_page1.png" alt="Costos pág 1" loading="lazy" />
-        <div class="doc-caption">Resumen de costos del proyecto · Haz clic para ampliar</div>
+      <div class="section-title">8.1 Resumen de costos</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>Monto (S/)</th><th>Qué significa</th></tr></thead>
+          <tbody>
+            <tr><td>Costo de la EDT</td><td>12,110</td><td>Costo de las actividades A1–A13</td></tr>
+            <tr><td>Contingencia (10%)</td><td>1,211</td><td>Reserva para riesgos identificados</td></tr>
+            <tr><td>Línea base de costos</td><td>13,321</td><td>Costo EDT más contingencia</td></tr>
+            <tr><td>Reserva de gestión</td><td>0</td><td>No hay techo aprobado; todo monto adicional requiere un cambio</td></tr>
+            <tr><td><strong>Presupuesto total</strong></td><td><strong>13,321</strong></td><td>Línea base más reserva de gestión</td></tr>
+            <tr><td>Operación anual (OPEX)</td><td>3,480</td><td>Desde la marcha blanca, fuera del presupuesto del proyecto</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page2.png','Cap. 8 — Desglose por Actividad')">
-        <div class="doc-label">Cap. 8 — Desglose de Presupuesto por Actividad</div>
-        <img src="assets/images/cap8_page2.png" alt="Costos desglose" loading="lazy" />
-        <div class="doc-caption">Desglose del presupuesto por actividad con contingencia · Haz clic para ampliar</div>
-      </div>
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page3.png','Cap. 8 — Presupuesto Detallado')">
-        <div class="doc-label">Cap. 8 — Presupuesto Detallado (ítems individuales)</div>
-        <img src="assets/images/cap8_page3.png" alt="Costos detalle" loading="lazy" />
-        <div class="doc-caption">Presupuesto detallado — ítems, cantidades y precios unitarios · Haz clic para ampliar</div>
-      </div>
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page4.png','Cap. 8 — Rango de Estimación')">
-        <div class="doc-label">Cap. 8 — Qué tan seguras son las cifras (PERT)</div>
-        <img src="assets/images/cap8_page4.png" alt="Costos PERT" loading="lazy" />
-        <div class="doc-caption">Análisis PERT y rango de estimación · Haz clic para ampliar</div>
-      </div>
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page5.png','Cap. 8 — Flujo de Desembolso Mensual')">
-        <div class="doc-label">Cap. 8 — Flujo de Desembolso Mensual (Mar–Jun 2027)</div>
-        <img src="assets/images/cap8_page5.png" alt="Costos flujo" loading="lazy" />
-        <div class="doc-caption">Flujo de caja del proyecto — acumulado por mes · Haz clic para ampliar</div>
-      </div>
-      <div class="doc-image-wrap" onclick="openLightbox('assets/images/cap8_page6.png','Cap. 8 — Control de Costos y PMBOK')">
-        <div class="doc-label">Cap. 8 — Control de Costos y Entradas/Herramientas/Salidas PMBOK</div>
-        <img src="assets/images/cap8_page6.png" alt="Costos PMBOK" loading="lazy" />
-        <div class="doc-caption">Proceso PMBOK de gestión de costos · Haz clic para ampliar</div>
-      </div>
+      <p>El expediente estima un valor en riesgo de S/ 51,252 al año. Si se evita la mitad y se descuenta el OPEX, estima recuperar la inversión en unos siete meses de operación. La mayoría de los costos de proyecto se concentra en seguridad física (A4) y lectores 2D/impresora (A6).</p>
 
-      <div class="section-title">8.1 Ejemplos de costos por actividad (extracto)</div>
-      <p>La tabla muestra solo algunas actividades; no representa el presupuesto completo ni debe sumarse al total como si fuera el desglose íntegro.</p>
+      <div class="section-title">8.2 Presupuesto por actividad</div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Actividad</th><th>Qué se compra / hace</th><th>Costo (S/)</th><th>Contingencia 10% (S/)</th><th>Presupuesto (S/)</th></tr></thead>
           <tbody>
+            <tr><td><strong>A2</strong></td><td>Señalética Pasillo-Estante-Nivel</td><td>150</td><td>15</td><td>165</td></tr>
+            <tr><td><strong>A3</strong></td><td>Licencia y configuración de COTS/base de datos</td><td>900</td><td>90</td><td>990</td></tr>
+            <tr><td><strong>A4</strong></td><td>Cerradura biométrica, sensores IoT, EAS, hard tags, 4 cámaras IP y NVR</td><td>6,260</td><td>626</td><td>6,886</td></tr>
             <tr><td><strong>A5</strong></td><td>Política Ley 29733, respaldos en nube, roles y contraseñas</td><td>800</td><td>80</td><td>880</td></tr>
             <tr><td><strong>A6</strong></td><td>2 lectores 2D inalámbricos e impresora térmica</td><td>2,140</td><td>214</td><td>2,354</td></tr>
             <tr><td><strong>A7</strong></td><td>Router 4G de respaldo</td><td>350</td><td>35</td><td>385</td></tr>
             <tr><td><strong>A8</strong></td><td>Levantamiento y etiquetado de ~500 ítems (6 persona-días a S/85 + etiquetas)</td><td>710</td><td>71</td><td>781</td></tr>
             <tr><td><strong>A9</strong></td><td>Conector hacia restock.com.pe</td><td>300</td><td>30</td><td>330</td></tr>
             <tr><td><strong>A10</strong></td><td>Manuales POE</td><td>200</td><td>20</td><td>220</td></tr>
+            <tr><td><strong>A11</strong></td><td>Capacitación en sitio y constancias</td><td>300</td><td>30</td><td>330</td></tr>
+            <tr><td><strong>A1, A12, A13</strong></td><td>Aprobación, marcha blanca y cierre con personal propio</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td><strong>12,110</strong></td><td><strong>1,211</strong></td><td><strong>13,321</strong></td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="section-title">8.4 Flujo de Desembolso (Mar–Jun 2027)</div>
+      <div class="section-title">8.3 Presupuesto detallado por ítem</div>
+      <p>Cantidades y precios unitarios referenciales, sujetos a validación con las cotizaciones finales del proveedor.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Actividad</th><th>Ítem</th><th>Cantidad</th><th>Precio unitario (S/)</th><th>Subtotal (S/)</th></tr></thead>
+          <tbody>
+            <tr><td>A2</td><td>Rótulos Pasillo-Estante-Nivel</td><td>30</td><td>5</td><td>150</td></tr>
+            <tr><td>A3</td><td>Licencia COTS (primer año)</td><td>1</td><td>600</td><td>600</td></tr>
+            <tr><td>A3</td><td>Configuración y carga de base de datos</td><td>1</td><td>300</td><td>300</td></tr>
+            <tr><td>A4</td><td>Cerradura biométrica de almacén</td><td>1</td><td>540</td><td>540</td></tr>
+            <tr><td>A4</td><td>Sensores IoT de puerta y movimiento</td><td>2</td><td>150</td><td>300</td></tr>
+            <tr><td>A4</td><td>Pedestales EAS</td><td>2</td><td>1,200</td><td>2,400</td></tr>
+            <tr><td>A4</td><td>Hard tags</td><td>400</td><td>2.80</td><td>1,120</td></tr>
+            <tr><td>A4</td><td>Desacoplador de tags</td><td>1</td><td>100</td><td>100</td></tr>
+            <tr><td>A4</td><td>Cámaras IP</td><td>4</td><td>250</td><td>1,000</td></tr>
+            <tr><td>A4</td><td>NVR con disco</td><td>1</td><td>650</td><td>650</td></tr>
+            <tr><td>A4</td><td>Cableado y accesorios de cámaras</td><td>1</td><td>150</td><td>150</td></tr>
+            <tr><td>A5</td><td>Política Ley N.º 29733 y acta de roles</td><td>1</td><td>350</td><td>350</td></tr>
+            <tr><td>A5</td><td>Respaldo en nube y gestión de contraseñas</td><td>1</td><td>450</td><td>450</td></tr>
+            <tr><td>A6</td><td>Lectores 2D inalámbricos</td><td>2</td><td>695</td><td>1,390</td></tr>
+            <tr><td>A6</td><td>Impresora térmica</td><td>1</td><td>750</td><td>750</td></tr>
+            <tr><td>A7</td><td>Router 4G de respaldo</td><td>1</td><td>350</td><td>350</td></tr>
+            <tr><td>A8</td><td>Levantamiento de inventario (persona-días)</td><td>6</td><td>85</td><td>510</td></tr>
+            <tr><td>A8</td><td>Rollos de etiquetas DataMatrix</td><td>4</td><td>50</td><td>200</td></tr>
+            <tr><td>A9</td><td>Conector hacia restock.com.pe</td><td>1</td><td>300</td><td>300</td></tr>
+            <tr><td>A10</td><td>Manuales POE</td><td>4</td><td>50</td><td>200</td></tr>
+            <tr><td>A11</td><td>Sesiones de capacitación en sitio</td><td>3</td><td>80</td><td>240</td></tr>
+            <tr><td>A11</td><td>Constancias y material</td><td>1</td><td>60</td><td>60</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td></td><td></td><td><strong>12,110</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">Presupuesto por cuenta de control de la EDT</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cuenta de control</th><th>Actividades</th><th>Costo EDT (S/)</th><th>Contingencia (S/)</th><th>Presupuesto (S/)</th></tr></thead>
+          <tbody>
+            <tr><td>1.1 Gestión y planificación</td><td>A1</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td>1.2 Infraestructura y seguridad</td><td>A2, A4</td><td>6,410</td><td>641</td><td>7,051</td></tr>
+            <tr><td>1.3 Plataforma, trazabilidad y red</td><td>A3, A6–A9</td><td>4,400</td><td>440</td><td>4,840</td></tr>
+            <tr><td>1.4 Estandarización, datos y soporte</td><td>A5, A10, A11</td><td>1,300</td><td>130</td><td>1,430</td></tr>
+            <tr><td>1.5 Cierre</td><td>A12, A13</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td><strong>12,110</strong></td><td><strong>1,211</strong></td><td><strong>13,321</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">8.4 Rango de estimación y contingencia (PERT)</div>
+      <p>El rango definido es de −5% a +10% por actividad. Los supuestos son precios sin IGV, cotizaciones vigentes por 30 días y precio fijo en la orden de compra. No se incluyen jornadas del personal (salvo los 6 persona-días de A8), dirección del proyecto ni costos hundidos.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Actividad</th><th>Optimista Co (S/)</th><th>Más probable Cm (S/)</th><th>Pesimista Cp (S/)</th><th>Esperado Ce (S/)</th><th>Desviación σ (S/)</th></tr></thead>
+          <tbody>
+            <tr><td>A4 · Seguridad, IoT, CCTV y EAS</td><td>5,700</td><td>6,260</td><td>7,400</td><td>6,357</td><td>283</td></tr>
+            <tr><td>A6 · Lectores 2D e impresora</td><td>1,950</td><td>2,140</td><td>2,600</td><td>2,185</td><td>108</td></tr>
+            <tr><td>A3 · COTS y base de datos</td><td>800</td><td>900</td><td>1,150</td><td>925</td><td>58</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td><strong>9,300</strong></td><td></td><td><strong>9,467</strong></td><td><strong>309</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Las actividades A3, A4 y A6 concentran el 77% del costo. El costo esperado estimado es S/ 9,467 frente a S/ 9,300 cotizados. La contingencia se distribuye así: equipos del proveedor, S/ 875; integración y configuración, S/ 120; reproceso de etiquetado, S/ 86; documentación y capacitación, S/ 130.</p>
+
+      <div class="section-title">8.5 Desembolsos y flujo mensual (marzo–junio de 2027)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tramo</th><th>Cuándo</th><th>Concepto</th><th>Monto (S/)</th><th>Acumulado (S/)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Marzo 2027</td><td>Anticipo del 50% de equipos y software</td><td>4,825</td><td>4,825</td></tr>
+            <tr><td>2</td><td>Abril 2027</td><td>Saldo de equipos/software, señalética y política de datos</td><td>5,775</td><td>10,600</td></tr>
+            <tr><td>3</td><td>Mayo–junio 2027</td><td>Migración, etiquetado, conector web, manuales y capacitación</td><td>1,510</td><td>12,110</td></tr>
+            <tr><td>Reserva</td><td>Durante el proyecto</td><td>Contingencia, solo si se materializa un riesgo</td><td>1,211</td><td>13,321</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>La política propuesta es un anticipo del 50% al emitir las órdenes de compra y el saldo contra acta de conformidad. Se requiere disponer de S/ 10,600 antes de terminar abril.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Concepto (S/)</th><th>Mar-2027</th><th>Abr-2027</th><th>May-2027</th><th>Jun-2027</th><th>Total</th></tr></thead>
@@ -1798,12 +1987,50 @@
         </table>
       </div>
 
+      <div class="section-title">8.6 Costo operativo anual (OPEX)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Concepto</th><th>Anual (S/)</th><th>Mensual (S/)</th></tr></thead>
+          <tbody>
+            <tr><td>Hosting, base de datos y soporte del software</td><td>1,200</td><td>100</td></tr>
+            <tr><td>Consumibles y mantenimiento</td><td>600</td><td>50</td></tr>
+            <tr><td>Soporte técnico externo por horas</td><td>1,200</td><td>100</td></tr>
+            <tr><td>Plan de datos 4G</td><td>480</td><td>40</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>3,480</strong></td><td><strong>290</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">8.7 Reglas de control financiero</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Regla</th><th>Cómo funciona</th></tr></thead>
+          <tbody>
+            <tr><td>Semáforo CPI/SPI</td><td>Verde ≥0.95; ámbar 0.90–0.94 con aviso a Gerencia; rojo &lt;0.90 con solicitud de cambio.</td></tr>
+            <tr><td>Valor ganado</td><td>Se mide por avance físico, máximo 90% hasta el acta de conformidad. Proyección EAC = BAC / CPI, con BAC de S/ 13,321.</td></tr>
+            <tr><td>Uso de contingencia</td><td>Lo decide el Jefe de Proyecto e informa quincenalmente. Para montos mayores de S/ 300, consulta antes a Gerencia.</td></tr>
+            <tr><td>Montos adicionales</td><td>Requieren aprobación de Gerencia como cambio y generan una nueva línea base.</td></tr>
+            <tr><td>IGV</td><td>La línea base no incluye IGV. Si no aplica crédito fiscal, el desembolso máximo estimado sería S/ 15,719.</td></tr>
+            <tr><td>Financiamiento e informes</td><td>Recursos propios, por confirmar. Cotizaciones en soles y precio fijo. Reporte quincenal de costo planificado, ejecutado y ganado, CPI, SPI y uso de contingencia.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-title">Entradas, herramientas y salidas (PMBOK)</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Proceso</th><th>Entradas</th><th>Herramientas y técnicas</th><th>Salidas</th></tr></thead>
+          <tbody>
+            <tr><td>Planificar la gestión financiera</td><td>Acta de inicio, cronograma, riesgos y activos organizacionales</td><td>Juicio de expertos, reuniones y análisis de alternativas</td><td>Plan de gestión financiera y estrategia de financiamiento</td></tr>
+            <tr><td>Estimar los costos</td><td>EDT, cronograma, requisitos de recursos y riesgos</td><td>Estimación análoga, paramétrica, ascendente y PERT; análisis de reserva</td><td>Estimaciones por actividad y base de las estimaciones</td></tr>
+            <tr><td>Determinar el presupuesto</td><td>Estimaciones, cronograma, caso de negocio y acuerdos con proveedor</td><td>Agregación de costos, análisis de reserva y conciliación del límite de financiamiento</td><td>Línea base de costos y requisitos de financiamiento</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div class="callout" style="font-style:normal;font-size:0.88rem;">
         <div class="callout-label">Control de Costos</div>
-        <strong>Rango de estimación:</strong> de −5% a +10% por actividad. La contingencia de 10% cubre el extremo alto.<br/>
-        <strong>OPEX:</strong> S/3,480 al año (S/290 al mes). Empieza con la marcha blanca y no forma parte del presupuesto del proyecto.<br/>
-        <strong>Financiamiento:</strong> Recursos propios (por confirmar con Gerencia). Cotizaciones en soles con precio fijo.<br/>
-        <strong>Informe:</strong> Reporte quincenal a Gerencia con costo planificado, ejecutado y ganado, CPI, SPI y uso de la contingencia.
+        El OPEX de S/ 3,480 al año empieza con la marcha blanca y no forma parte del presupuesto de implementación. Julio y agosto (A12 y A13) no tienen costo de ejecución.
       </div>
     </section>
 
