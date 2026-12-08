@@ -355,6 +355,21 @@
       font-size: 0.9rem;
     }
     .source-note a { color: var(--accent-dark); font-weight: 700; }
+    .prototype-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0.25rem 0 1.5rem;
+      padding: 0.8rem 1.15rem;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      color: #fff;
+      font: 700 0.95rem Arial, sans-serif;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .prototype-link:hover { background: var(--brown-800); transform: translateY(-1px); }
+    .prototype-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .source-appendix {
       margin: 1.5rem 0;
       border: 1px solid var(--beige-300);
@@ -845,6 +860,9 @@
     <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap8')">
       <span class="nav-num">8</span> Línea Base de Costos
     </a>
+    <a class="nav-item" role="button" tabindex="0" onclick="navTo('cap9')">
+      <span class="nav-num">9</span> Design Thinking
+    </a>
 
     <hr class="sidebar-divider" />
 
@@ -894,7 +912,7 @@
           <span class="lbl">pares sin explicación</span>
         </div>
         <div class="stat-pill">
-          <span class="num">8</span>
+          <span class="num">9</span>
           <span class="lbl">capítulos del expediente</span>
         </div>
       </div>
@@ -1955,6 +1973,137 @@
       </div>
     </section>
 
+    <!-- ======= CAPÍTULO 9 ======= -->
+    <section class="chapter" id="cap9">
+      <div class="chapter-header">
+        <div class="chapter-num-badge">09</div>
+        <div class="chapter-title-block">
+          <div class="chapter-label">Diseño centrado en el cliente</div>
+          <h2 class="chapter-title">Aplicación de Design Thinking al Proyecto Restock E.I.R.L.</h2>
+          <p class="chapter-subtitle">Comprender las necesidades del comprador, idear alternativas y probar prototipos junto a los perfiles de clientes.</p>
+        </div>
+      </div>
+
+      <p>Design Thinking complementa el enfoque predictivo PMBOK de los capítulos anteriores: ayuda a validar que el sistema de inventario y ventas atienda fricciones reales de la experiencia de compra, además de cumplir las restricciones de alcance, tiempo y costo.</p>
+
+      <div class="source-note" role="note">
+        <strong>Alcance de los resultados:</strong> las métricas de este capítulo corresponden a pruebas controladas de prototipos con seis usuarios, no a mediciones posteriores al despliegue de un sistema en producción. La reserva temporal, el certificado QR con fotos y la mensajería automatizada se presentan como propuestas/prototipos de Design Thinking; no figuran como entregables expresos ni partidas separadas en la línea base de costos del capítulo 8. Su implementación requeriría confirmar requisitos, alcance, costo y aprobación de cambios.
+      </div>
+
+      <div class="section-title">9.1 Perfiles de usuario</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Perfil</th><th>Comportamiento</th><th>Necesidad/valor principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>X1-A · Coleccionista exigente</strong></td><td>Compra sneakers de alta gama y ediciones limitadas; cuida el producto como pieza de colección.</td><td>Certeza de autenticidad y preservación de la caja original.</td></tr>
+            <tr><td><strong>X1-B · Comprador omnicanal</strong></td><td>Descubre lanzamientos en redes sociales y compra por WhatsApp.</td><td>Confirmación fiable e inmediata del stock y trazabilidad del despacho.</td></tr>
+            <tr><td><strong>X1-C · Cliente de tienda física</strong></td><td>Visita el local para inspeccionar y probar tallas con apoyo del personal.</td><td>Consulta rápida de existencias y ubicación sin esperas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span class="n">9</span><span class="l">entrevistas a usuarios · 3 por perfil</span></div>
+        <div class="stat-box accent-box"><span class="n">42</span><span class="l">ideas generadas y clasificadas</span></div>
+        <div class="stat-box"><span class="n">3</span><span class="l">prototipos priorizados</span></div>
+        <div class="stat-box accent-box"><span class="n">6</span><span class="l">usuarios en las pruebas · 2 por perfil</span></div>
+      </div>
+
+      <div class="section-title">9.2 Fases del proceso Design Thinking</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot">1</div>
+          <div class="tl-content">
+            <h4>Empatizar · Investigar la experiencia</h4>
+            <p>Se realizaron nueve entrevistas semiestructuradas (tres por perfil) en setiembre y octubre de 2026, con preguntas de seguimiento “¿por qué?”. Se elaboraron un mapa de empatía y un recorrido del comprador omnicanal.</p>
+            <p><strong>Hallazgo:</strong> el dolor no es solo la falta de stock: también afecta la confianza la cancelación posterior al pago, la demora en confirmar y la preocupación por la autenticidad y el estado de la caja. El recorrido identifica demoras de consulta de 10–25 minutos y riesgo de sobreasignar una unidad entre canales.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">2</div>
+          <div class="tl-content">
+            <h4>Definir · Sintetizar los problemas del cliente</h4>
+            <p>Sesenta registros de entrevistas e incidentes se organizaron en cuatro clústeres:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Clúster</th><th>Registros</th><th>Fricción principal</th></tr></thead>
+                <tbody>
+                  <tr><td>Autenticidad e integridad física</td><td>16</td><td>Dudas de procedencia y daño de la caja.</td></tr>
+                  <tr><td>Inmediatez y certeza del inventario</td><td>21</td><td>Confirmaciones tardías y riesgo de venta duplicada.</td></tr>
+                  <tr><td>Agilidad en punto de venta</td><td>13</td><td>Demoras buscando productos sin ubicaciones codificadas.</td></tr>
+                  <tr><td>Transparencia postventa</td><td>10</td><td>Falta de evidencia previa al despacho y notificaciones.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Los puntos de vista plantean que el coleccionista necesita verificar autenticidad y empaque; el comprador digital, ver stock y reservar la pieza; y el cliente de tienda, consultar disponibilidad y ubicación en menos de dos minutos. Estas necesidades se transformaron en tres preguntas “¿Cómo podríamos...?” para guiar la ideación.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">3</div>
+          <div class="tl-content">
+            <h4>Idear · Explorar y priorizar soluciones</h4>
+            <p>Una sesión colaborativa de 45 minutos generó 42 ideas; se aplicaron brainstorming, SCAMPER, clasificación y votación ponderada por impacto y viabilidad. Se priorizaron cuatro conceptos:</p>
+            <ul>
+              <li>Reserva temporal de 15 minutos y catálogo sincronizado para evitar que otros canales vendan la misma unidad.</li>
+              <li>Certificado digital QR y registro fotográfico previo al despacho.</li>
+              <li>Consulta rápida de stock y coordenadas Pasillo–Estante–Nivel.</li>
+              <li>Notificaciones automatizadas sobre eventos logísticos de la orden.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">4</div>
+          <div class="tl-content">
+            <h4>Prototipar · Hacer tangible la experiencia</h4>
+            <ul>
+              <li><strong>Prototipo A:</strong> wireframe móvil en Figma con tallas disponibles y temporizador de reserva.</li>
+              <li><strong>Prototipo B:</strong> certificado QR con identificador del producto, calificación del empaque y cuatro fotografías.</li>
+              <li><strong>Prototipo C:</strong> interfaz simplificada de consulta en mostrador con existencias y ubicación física.</li>
+            </ul>
+            <p>El storyboard muestra el recorrido desde el descubrimiento en redes sociales hasta el despacho. Un role playing en tienda simuló una compra digital concurrente sobre la última unidad; la prueba destacó el valor de ver el estado de stock y usar ubicaciones codificadas.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot">5</div>
+          <div class="tl-content">
+            <h4>Evaluar · Probar con usuarios y ajustar</h4>
+            <p>Se hicieron pruebas controladas con seis usuarios (dos por perfil). Los resultados reportados para los prototipos fueron:</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Perfil / indicador</th><th>Línea base reportada</th><th>Con prototipo</th><th>Valoración</th></tr></thead>
+                <tbody>
+                  <tr><td>X1-A · confianza en autenticidad y empaque</td><td>No medida</td><td>Validación positiva del QR y fotos</td><td>5,0/5</td></tr>
+                  <tr><td>X1-B · confirmación de reserva</td><td>15,0 min</td><td>1,8 min (reducción reportada: 88%)</td><td>4,8/5</td></tr>
+                  <tr><td>X1-B · cancelaciones por asignación duplicada</td><td>18% histórico</td><td>0% en la muestra probada</td><td>5,0/5</td></tr>
+                  <tr><td>X1-C · consulta de ubicación</td><td>6,5 min</td><td>8,0 s de consulta sistémica</td><td>4,9/5</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>El feedback destacó la tranquilidad de ver el stock, el temporizador y el certificado. Se pidió agrandar el botón móvil y hacer más visible el enlace al peritaje. Como iteraciones, el documento registra ampliar el área táctil y permitir una extensión de cinco minutos tras cargar el comprobante; formalizar cuatro fotos vinculadas a la orden; y habilitar consulta de stock y ubicación junto al asesor.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">9.3 Articulación con PMBOK y límites de implementación</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Área de gestión</th><th>Aporte de PMBOK</th><th>Aporte de Design Thinking</th><th>Aplicación en el proyecto</th></tr></thead>
+          <tbody>
+            <tr><td>Alcance</td><td>EDT y control formal de cambios.</td><td>Validar necesidades con los perfiles de clientes.</td><td>Priorizar funciones que resuelvan fricciones reales y llevar cambios por aprobación.</td></tr>
+            <tr><td>Calidad</td><td>Criterios técnicos cuantitativos.</td><td>Pruebas de facilidad de uso y confianza.</td><td>Combinar rendimiento del sistema con una experiencia de compra clara.</td></tr>
+            <tr><td>Riesgos</td><td>Identificar y planificar respuestas a riesgos.</td><td>Probar prototipos antes de construir toda la solución.</td><td>Reducir incertidumbre de adopción y reproceso.</td></tr>
+            <tr><td>Interesados</td><td>Gestionar patrocinadores y equipo interno.</td><td>Entender el contexto de los compradores.</td><td>Conectar la operación de almacén con las expectativas de cada canal.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="font-style:normal;font-size:0.88rem;">
+        <div class="callout-label">Lectura de los resultados</div>
+        El 0% de cancelaciones corresponde únicamente a la muestra de prueba (n=6), no demuestra que la tasa real de la empresa sea cero. Asimismo, el 18% histórico citado para duplicidad no es directamente comparable con los 9–12 pedidos cancelados de unas 180 órdenes mensuales del diagnóstico del capítulo 2, pues el documento no precisa que compartan periodo o denominador. Conviene conservar ambas cifras con su contexto.
+      </div>
+      <a class="prototype-link" href="prototipo-reserva.html">Probar la reserva digital <span aria-hidden="true">→</span></a>
+    </section>
+
     <!-- FOOTER -->
     <footer class="footer">
       <strong>Expediente Técnico de Proyecto TI — Restock E.I.R.L.</strong><br/>
@@ -1986,7 +2135,7 @@
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      const idx = ['portada','cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8'].indexOf(id);
+      const idx = ['portada','cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8','cap9'].indexOf(id);
       if (idx >= 0) document.querySelectorAll('.nav-item')[idx].classList.add('active');
       if (window.innerWidth <= 900) {
         document.getElementById('sidebar').classList.remove('open');
@@ -2005,7 +2154,7 @@
     bt.classList.toggle('visible', window.scrollY > 400);
 
     // Update active nav based on scroll position
-    const sections = ['portada','cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8'];
+    const sections = ['portada','cap1','cap2','cap3','cap4','cap5','cap6','cap7','cap8','cap9'];
     let current = 'portada';
     sections.forEach(id => {
       const el = document.getElementById(id);

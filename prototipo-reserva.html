@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f6f3ee" />
+  <title>Prototipo de reserva digital | Restock</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1e211e;
+      --muted: #6d716c;
+      --paper: #f6f3ee;
+      --card: #fff;
+      --line: #e8e4dc;
+      --orange: #e87532;
+      --orange-dark: #c85b1e;
+      --green: #2f704e;
+      --green-pale: #eaf4ed;
+      --shadow: 0 18px 55px rgba(39, 34, 26, 0.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.5 Arial, Helvetica, sans-serif;
+    }
+    a { color: inherit; }
+    .topbar {
+      height: 68px;
+      padding: 0 max(24px, calc((100% - 1120px) / 2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 900; letter-spacing: 1px; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 15px;
+    }
+    .back-link { color: var(--muted); font-size: 14px; text-decoration: none; }
+    .back-link:hover { color: var(--orange-dark); }
+    main { width: min(1120px, calc(100% - 40px)); margin: 52px auto 72px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid #f4c9ad;
+      border-radius: 999px;
+      background: #fff5ee;
+      color: #a64e1d;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); content: ""; }
+    h1 { margin: 18px 0 8px; font-size: clamp(30px, 5vw, 46px); letter-spacing: -0.045em; line-height: 1.08; }
+    .intro { max-width: 650px; margin: 0; color: var(--muted); }
+    .demo-note {
+      margin: 25px 0;
+      padding: 13px 16px;
+      border: 1px solid #ead8aa;
+      border-radius: 12px;
+      background: #fff9e9;
+      color: #70551e;
+      font-size: 13px;
+    }
+    .demo-note strong { color: #5a4112; }
+    .booking-layout { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: stretch; }
+    .product-card, .booking-card { border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); }
+    .product-card { overflow: hidden; }
+    .product-art {
+      display: grid;
+      min-height: 320px;
+      place-items: center;
+      padding: 35px;
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(232, 117, 50, 0.12), transparent 49%),
+        linear-gradient(145deg, #f8f6f1, #ece8df);
+    }
+    .shoe { width: min(100%, 440px); filter: drop-shadow(0 22px 13px rgba(48, 41, 31, 0.16)); }
+    .product-info { padding: 24px 28px 28px; }
+    .sku { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    h2 { margin: 5px 0 8px; font-size: 24px; letter-spacing: -0.025em; }
+    .description { margin: 0; color: var(--muted); font-size: 14px; }
+    .product-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .tag { padding: 6px 10px; border-radius: 999px; background: #f2f1ed; color: #545650; font-size: 12px; }
+    .booking-card { padding: 28px; }
+    .booking-step { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .booking-card h2 { margin: 7px 0 4px; font-size: 25px; }
+    .help { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
+    .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .size-option {
+      min-height: 66px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+    .size-option:hover:not(:disabled) { transform: translateY(-1px); border-color: #df9b70; }
+    .size-option[aria-pressed="true"] { border: 2px solid var(--orange); background: #fff8f3; }
+    .size-option:disabled { cursor: not-allowed; opacity: 0.43; }
+    .size-value { display: block; font-size: 17px; font-weight: 800; }
+    .size-stock { display: block; color: var(--muted); font-size: 10px; }
+    .availability { min-height: 24px; margin: 12px 0 14px; color: var(--muted); font-size: 12px; }
+    .reserve-button, .release-button {
+      width: 100%;
+      min-height: 50px;
+      border: 0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reserve-button { background: var(--orange); color: #fff; transition: background 0.15s, opacity 0.15s; }
+    .reserve-button:hover:not(:disabled) { background: var(--orange-dark); }
+    .reserve-button:disabled { cursor: not-allowed; opacity: 0.45; }
+    .release-button { margin-top: 9px; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+    .reservation-status {
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px solid #cfe3d3;
+      border-radius: 13px;
+      background: var(--green-pale);
+      color: #285d40;
+    }
+    .reservation-status strong { display: block; font-size: 14px; }
+    .reservation-status p { margin: 4px 0 0; font-size: 12px; }
+    .timer { display: block; margin-top: 7px; font-size: 30px; font-variant-numeric: tabular-nums; font-weight: 900; letter-spacing: 0.06em; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+    .step { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.65); }
+    .step-number { color: var(--orange-dark); font-size: 11px; font-weight: 900; letter-spacing: 0.08em; }
+    .step strong { display: block; margin: 4px 0; font-size: 13px; }
+    .step span { color: var(--muted); font-size: 12px; }
+    footer { padding: 18px 20px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 12px; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #3475c5; outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .topbar { height: 60px; padding: 0 18px; }
+      main { width: min(100% - 28px, 560px); margin: 34px auto 48px; }
+      .booking-layout { grid-template-columns: 1fr; gap: 14px; }
+      .product-art { min-height: 230px; padding: 22px; }
+      .product-info, .booking-card { padding: 21px; }
+      .steps { grid-template-columns: 1fr; gap: 8px; }
+      .step { display: grid; grid-template-columns: 38px 1fr; column-gap: 8px; align-items: center; }
+      .step-number { grid-row: span 2; }
+      .step strong { margin: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Restock, volver al expediente"><span class="brand-mark">R</span> RESTOCK</a>
+    <a class="back-link" href="index.html#cap9">← Volver al expediente</a>
+  </header>
+
+  <main>
+    <span class="eyebrow">Prototipo interactivo · Design Thinking</span>
+    <h1>Tu par, apartado sin incertidumbre.</h1>
+    <p class="intro">Elige una talla y simula una reserva temporal. La disponibilidad y el temporizador solo sirven para demostrar el flujo de compra.</p>
+
+    <div class="demo-note" role="note"><strong>Demostración:</strong> producto, tallas y stock son datos ficticios. La reserva se ejecuta únicamente en esta página; no consulta ni bloquea inventario real, no procesa pagos y se reinicia al recargar.</div>
+
+    <section class="booking-layout" aria-label="Demostración de reserva de producto">
+      <article class="product-card">
+        <div class="product-art">
+          <svg class="shoe" viewBox="0 0 520 300" role="img" aria-labelledby="shoe-title">
+            <title id="shoe-title">Ilustración de una zapatilla de demostración</title>
+            <defs>
+              <linearGradient id="upper" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#fdfcf9"/>
+                <stop offset="1" stop-color="#c9c7c1"/>
+              </linearGradient>
+              <linearGradient id="sole" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset="1" stop-color="#dedbd4"/>
+              </linearGradient>
+            </defs>
+            <path d="M66 197c25-7 58-19 81-38l39-57c8-12 21-16 34-10l48 22c18 8 30 24 49 37l70 38c27 14 66 13 83 32 11 12 4 28-14 34-26 8-53 10-86 10H107c-31 0-51-9-56-26-5-17 1-34 15-42Z" fill="url(#upper)" stroke="#68675f" stroke-width="7" stroke-linejoin="round"/>
+            <path d="m196 107 52 28 45 45-30 20-42-34-42-7" fill="#e87532" stroke="#68675f" stroke-width="6" stroke-linejoin="round"/>
+            <path d="m190 147 61 24m-75-3 62 25m-75-4 60 24" fill="none" stroke="#64635d" stroke-width="7" stroke-linecap="round"/>
+            <path d="M60 213c41 7 82 2 113-7 44-12 82-2 119 6 46 10 102 5 151 4 23 0 39 5 50 15 9 10 4 23-10 29-20 8-53 11-92 11H105c-29 0-48-8-54-22-5-12-2-26 9-36Z" fill="url(#sole)" stroke="#57564f" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M101 237c83 8 122-12 176-8 54 4 97 15 187 8" fill="none" stroke="#aaa79f" stroke-width="4" stroke-linecap="round"/>
+            <path d="m316 161 32 18 27 9-25 16-45-21" fill="#e87532" stroke="#68675f" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M171 114c-5 25-4 43 2 55" fill="none" stroke="#8f8c83" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <span class="sku">SKU DEMO-001 · Colección de prueba</span>
+          <h2>Restock Runner 01</h2>
+          <p class="description">Modelo de demostración para mostrar confirmación de stock y reserva por talla.</p>
+          <div class="product-tags"><span class="tag">Unisex</span><span class="tag">Edición demo</span><span class="tag">Stock simulado</span></div>
+        </div>
+      </article>
+
+      <section class="booking-card" aria-labelledby="booking-title">
+        <span class="booking-step">Paso 1 de 2 · Selección</span>
+        <h2 id="booking-title">Elige tu talla</h2>
+        <p class="help">Selecciona una talla disponible para continuar.</p>
+        <div class="size-grid" aria-label="Tallas disponibles">
+          <button class="size-option" type="button" data-size="38" data-stock="1" aria-pressed="false"><span class="size-value">38</span><span class="size-stock">1 disponible</span></button>
+          <button class="size-option" type="button" data-size="39" data-stock="2" aria-pressed="false"><span class="size-value">39</span><span class="size-stock">2 disponibles</span></button>
+          <button class="size-option" type="button" data-size="40" data-stock="1" aria-pressed="false"><span class="size-value">40</span><span class="size-stock">1 disponible</span></button>
+          <button class="size-option" type="button" data-size="41" data-stock="2" aria-pressed="false"><span class="size-value">41</span><span class="size-stock">2 disponibles</span></button>
+          <button class="size-option" type="button" data-size="42" data-stock="0" aria-pressed="false" disabled><span class="size-value">42</span><span class="size-stock">Agotado</span></button>
+          <button class="size-option" type="button" data-size="43" data-stock="1" aria-pressed="false"><span class="size-value">43</span><span class="size-stock">1 disponible</span></button>
+        </div>
+        <p class="availability" id="availability" aria-live="polite">La disponibilidad mostrada es simulada.</p>
+        <button class="reserve-button" id="reserve-button" type="button" disabled>Reservar por 15 minutos</button>
+        <div class="reservation-status" id="reservation-status" role="status" hidden>
+          <strong>Reserva de demostración activa</strong>
+          <p id="reservation-copy"></p>
+          <span class="timer" id="timer" aria-label="Tiempo restante">15:00</span>
+        </div>
+        <button class="release-button" id="release-button" type="button" hidden>Cancelar demostración</button>
+      </section>
+    </section>
+
+    <section class="steps" aria-label="Cómo funciona la demostración">
+      <div class="step"><span class="step-number">01</span><strong>Confirma la talla</strong><span>Consulta disponibilidad simulada.</span></div>
+      <div class="step"><span class="step-number">02</span><strong>Aparta el par</strong><span>El prototipo inicia un temporizador de 15 minutos.</span></div>
+      <div class="step"><span class="step-number">03</span><strong>Continúa la compra</strong><span>En producción se verificaría el stock compartido entre canales.</span></div>
+    </section>
+  </main>
+
+  <footer>Restock E.I.R.L. · Prototipo de experiencia, no conectado a sistemas de inventario.</footer>
+
+  <script>
+    const sizeOptions = document.querySelectorAll('.size-option');
+    const availability = document.getElementById('availability');
+    const reserveButton = document.getElementById('reserve-button');
+    const reservationStatus = document.getElementById('reservation-status');
+    const reservationCopy = document.getElementById('reservation-copy');
+    const timer = document.getElementById('timer');
+    const releaseButton = document.getElementById('release-button');
+    let selectedSize = null;
+    let countdown = null;
+    let expiresAt = 0;
+
+    function finishReservation(message) {
+      window.clearInterval(countdown);
+      countdown = null;
+      selectedSize = null;
+      expiresAt = 0;
+      reservationStatus.hidden = true;
+      releaseButton.hidden = true;
+      reserveButton.disabled = true;
+      sizeOptions.forEach((option) => {
+        option.disabled = option.dataset.stock === '0';
+        option.setAttribute('aria-pressed', 'false');
+      });
+      availability.textContent = message;
+    }
+
+    function updateTimer() {
+      const secondsLeft = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+      const minutes = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+      const seconds = (secondsLeft % 60).toString().padStart(2, '0');
+      timer.textContent = `${minutes}:${seconds}`;
+      if (secondsLeft === 0) finishReservation('La reserva de demostración terminó. Puedes probar de nuevo.');
+    }
+
+    sizeOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        selectedSize = option.dataset.size;
+        sizeOptions.forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
+        availability.textContent = `Talla ${selectedSize} seleccionada · ${option.dataset.stock} unidad(es) de demostración.`;
+        reserveButton.disabled = false;
+      });
+    });
+
+    reserveButton.addEventListener('click', () => {
+      if (!selectedSize) return;
+      expiresAt = Date.now() + 15 * 60 * 1000;
+      reservationCopy.textContent = `Talla ${selectedSize} apartada en esta demostración.`;
+      reservationStatus.hidden = false;
+      releaseButton.hidden = false;
+      reserveButton.disabled = true;
+      sizeOptions.forEach((option) => { option.disabled = true; });
+      availability.textContent = 'La talla queda bloqueada solo en esta pantalla de prueba.';
+      updateTimer();
+      countdown = window.setInterval(updateTimer, 1000);
+    });
+
+    releaseButton.addEventListener('click', () => {
+      finishReservation('Reserva liberada. Puedes elegir otra talla.');
+    });
+  </script>
+</body>
+</html>
