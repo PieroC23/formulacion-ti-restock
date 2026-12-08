@@ -535,6 +535,16 @@
       border-radius: var(--radius-sm);
       background: #fffdf9;
     }
+    .dt-empathy-image-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .dt-empathy-image-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .dt-empathy-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
     .dt-empathy-figure figcaption { padding: 0.45rem 0.2rem 0.1rem; color: var(--text-mid); font-size: 0.76rem; font-weight: 700; }
     .dt-note {
@@ -2238,15 +2248,21 @@
                 <h4>Mapas de empatía por perfil</h4>
                 <div class="dt-empathy-gallery">
                   <figure class="dt-empathy-figure">
-                    <img src="assets/images/mapa-empatia-x1-a-andres.jpeg" alt="Mapa de empatía de Andrés, perfil X1-A, coleccionista exigente" loading="lazy" />
+                    <button class="dt-empathy-image-button" type="button" aria-label="Ampliar mapa de empatía de Andrés, perfil X1-A" onclick="openLightbox('assets/images/mapa-empatia-x1-a-andres.jpeg', 'X1-A · Andrés, el coleccionista')">
+                      <img src="assets/images/mapa-empatia-x1-a-andres.jpeg" alt="Mapa de empatía de Andrés, perfil X1-A, coleccionista exigente" width="1024" height="768" loading="lazy" />
+                    </button>
                     <figcaption>X1-A · Andrés, el coleccionista</figcaption>
                   </figure>
                   <figure class="dt-empathy-figure">
-                    <img src="assets/images/mapa-empatia-x1-b-lucia.jpeg" alt="Mapa de empatía de Lucía, perfil X1-B, compradora omnicanal impaciente" loading="lazy" />
+                    <button class="dt-empathy-image-button" type="button" aria-label="Ampliar mapa de empatía de Lucía, perfil X1-B" onclick="openLightbox('assets/images/mapa-empatia-x1-b-lucia.jpeg', 'X1-B · Lucía, la impaciente')">
+                      <img src="assets/images/mapa-empatia-x1-b-lucia.jpeg" alt="Mapa de empatía de Lucía, perfil X1-B, compradora omnicanal impaciente" width="1024" height="768" loading="lazy" />
+                    </button>
                     <figcaption>X1-B · Lucía, la impaciente</figcaption>
                   </figure>
                   <figure class="dt-empathy-figure">
-                    <img src="assets/images/mapa-empatia-x1-c-marco.jpeg" alt="Mapa de empatía de Marco, perfil X1-C, cliente de tienda física" loading="lazy" />
+                    <button class="dt-empathy-image-button" type="button" aria-label="Ampliar mapa de empatía de Marco, perfil X1-C" onclick="openLightbox('assets/images/mapa-empatia-x1-c-marco.jpeg', 'X1-C · Marco, cliente de tienda')">
+                      <img src="assets/images/mapa-empatia-x1-c-marco.jpeg" alt="Mapa de empatía de Marco, perfil X1-C, cliente de tienda física" width="1024" height="768" loading="lazy" />
+                    </button>
                     <figcaption>X1-C · Marco, cliente de tienda</figcaption>
                   </figure>
                 </div>
