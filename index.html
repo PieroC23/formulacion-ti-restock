@@ -370,6 +370,148 @@
     }
     .prototype-link:hover { background: var(--brown-800); transform: translateY(-1px); }
     .prototype-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .dt-phase-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .dt-phase-nav a {
+      padding: 0.75rem 0.65rem;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--brown-800);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .dt-phase-nav a:hover { background: var(--beige-200); border-color: var(--accent); transform: translateY(-2px); }
+    .dt-phase-nav a span { display: block; margin-bottom: 0.2rem; color: var(--accent-dark); font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .dt-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.45rem 0 0.7rem;
+    }
+    .dt-methods-label {
+      flex-basis: 100%;
+      color: var(--accent-dark);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .dt-methods span:not(.dt-methods-label) {
+      padding: 0.22rem 0.55rem;
+      border: 1px solid var(--beige-300);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--brown-800);
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .dt-detail {
+      margin: 0.85rem 0 0;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      overflow: hidden;
+    }
+    .dt-detail summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 1rem;
+      background: var(--beige-200);
+      color: var(--brown-800);
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 700;
+      list-style: none;
+    }
+    .dt-detail summary::-webkit-details-marker { display: none; }
+    .dt-detail summary::after { content: '+'; color: var(--accent-dark); font-size: 1.25rem; line-height: 1; }
+    .dt-detail[open] summary::after { content: '−'; }
+    .dt-detail summary:focus-visible, .dt-phase-nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .dt-detail-body { padding: 1rem; }
+    .dt-detail-body > :last-child { margin-bottom: 0; }
+    .dt-grid-2, .dt-grid-3, .dt-grid-4, .dt-journey-grid, .dt-storyboard, .dt-feedback-grid, .dt-scamper-grid {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0.8rem 0 1rem;
+    }
+    .dt-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dt-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dt-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dt-journey-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .dt-storyboard { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dt-feedback-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dt-scamper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dt-card {
+      min-width: 0;
+      padding: 0.9rem;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      background: #fffdf9;
+    }
+    .dt-card h4 { margin: 0 0 0.35rem; color: var(--brown-800); font-size: 0.88rem; }
+    .dt-card p, .dt-card li { margin: 0; color: var(--text-mid); font-size: 0.8rem; }
+    .dt-card ul { margin: 0.35rem 0 0 1.05rem; }
+    .dt-label {
+      display: inline-block;
+      margin-bottom: 0.4rem;
+      color: var(--accent-dark);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+    .dt-quote {
+      padding: 0.7rem 0.8rem;
+      border-left: 3px solid var(--accent);
+      background: var(--beige-100);
+      color: var(--text-mid);
+      font-size: 0.8rem;
+    }
+    .dt-journey-card {
+      padding: 0.75rem;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+    .dt-journey-card h4 { min-height: 2.3em; margin: 0 0 0.4rem; color: var(--brown-800); font-size: 0.78rem; }
+    .dt-journey-card p { margin: 0.35rem 0 0; color: var(--text-mid); font-size: 0.74rem; }
+    .dt-mood { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 999px; background: var(--beige-200); color: var(--brown-800); font-size: 0.68rem; font-weight: 800; }
+    .dt-question { border-left: 3px solid var(--accent); background: #fff8f1; }
+    .dt-solution { border-top: 3px solid var(--accent); }
+    .dt-step-number { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; margin-bottom: 0.4rem; border-radius: 50%; background: var(--brown-800); color: #fff; font-size: 0.72rem; font-weight: 800; }
+    .dt-feedback-positive { border-top: 3px solid #49815b; }
+    .dt-feedback-improve { border-top: 3px solid #c47d3c; }
+    .dt-feedback-question { border-top: 3px solid #617da3; }
+    .dt-feedback-idea { border-top: 3px solid #9a6b9f; }
+    .dt-source-caption { margin: 0.35rem 0 0.8rem; color: var(--text-light); font-size: 0.76rem; }
+    .dt-note {
+      margin: 0.8rem 0;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: #fff8e9;
+      color: #654516;
+      font-size: 0.8rem;
+    }
+    .dt-conclusion { border-top: 3px solid var(--accent); }
+    .dt-conclusion .dt-step-number { width: auto; padding: 0 0.55rem; border-radius: 999px; }
+    @media (max-width: 760px) {
+      .dt-phase-nav { display: flex; overflow-x: auto; padding: 0.15rem 0 0.5rem; scroll-snap-type: x mandatory; }
+      .dt-phase-nav a { flex: 0 0 145px; scroll-snap-align: start; }
+      .dt-grid-2, .dt-grid-3, .dt-grid-4, .dt-journey-grid, .dt-storyboard, .dt-feedback-grid, .dt-scamper-grid { grid-template-columns: 1fr; }
+      .dt-journey-card h4 { min-height: 0; }
+    }
     .source-appendix {
       margin: 1.5rem 0;
       border: 1px solid var(--beige-300);
@@ -1984,10 +2126,11 @@
         </div>
       </div>
 
-      <p>Design Thinking complementa el enfoque predictivo PMBOK de los capítulos anteriores: ayuda a validar que el sistema de inventario y ventas atienda fricciones reales de la experiencia de compra, además de cumplir las restricciones de alcance, tiempo y costo.</p>
+      <p>Los capítulos 1 a 8 organizan el proyecto con el enfoque predictivo de PMBOK® Sexta Edición; este capítulo añade diseño centrado en las personas y validación funcional. El foco se amplía desde el control del almacén hasta el comprador sneakerhead, que también soporta las consecuencias de stock desincronizado, respuestas lentas y errores de despacho. El proceso fue planteado como iterativo: los hallazgos de una fase pueden hacer revisar decisiones previas.</p>
 
       <div class="source-note" role="note">
-        <strong>Alcance de los resultados:</strong> las métricas de este capítulo corresponden a pruebas controladas de prototipos con seis usuarios, no a mediciones posteriores al despliegue de un sistema en producción. La reserva temporal, el certificado QR con fotos y la mensajería automatizada se presentan como propuestas/prototipos de Design Thinking; no figuran como entregables expresos ni partidas separadas en la línea base de costos del capítulo 8. Su implementación requeriría confirmar requisitos, alcance, costo y aprobación de cambios.
+        <strong>Alcance de los resultados:</strong> el capítulo desarrolla cinco fases y quince técnicas. Las métricas corresponden a pruebas controladas de prototipos con seis usuarios, no a mediciones posteriores al despliegue en producción. La reserva temporal, el certificado QR, la mensajería y las demás funciones son propuestas/prototipos; no figuran como entregables expresos ni partidas separadas en la línea base del capítulo 8.
+        <p class="dt-source-caption">Referencias metodológicas indicadas en el documento: material de cátedra UNTELS y métodos del Bootleg de la d.school de Stanford; SCAMPER se atribuye al material del curso.</p>
       </div>
 
       <div class="section-title">9.1 Perfiles de usuario</div>
@@ -1995,53 +2138,146 @@
         <table>
           <thead><tr><th>Perfil</th><th>Comportamiento</th><th>Necesidad/valor principal</th></tr></thead>
           <tbody>
-            <tr><td><strong>X1-A · Coleccionista exigente</strong></td><td>Compra sneakers de alta gama y ediciones limitadas; cuida el producto como pieza de colección.</td><td>Certeza de autenticidad y preservación de la caja original.</td></tr>
-            <tr><td><strong>X1-B · Comprador omnicanal</strong></td><td>Descubre lanzamientos en redes sociales y compra por WhatsApp.</td><td>Confirmación fiable e inmediata del stock y trazabilidad del despacho.</td></tr>
-            <tr><td><strong>X1-C · Cliente de tienda física</strong></td><td>Visita el local para inspeccionar y probar tallas con apoyo del personal.</td><td>Consulta rápida de existencias y ubicación sin esperas.</td></tr>
+            <tr><td><strong>X1-A · Coleccionista exigente</strong></td><td>Compra pares de alto valor y ediciones limitadas (Jordan Retro, Yeezy o colaboraciones); puede preservarlos como colección o activo de reventa.</td><td>Certeza de autenticidad e integridad de la caja original, que también forma parte del valor del producto.</td></tr>
+            <tr><td><strong>X1-B · Comprador omnicanal impaciente</strong></td><td>Sigue activaciones en Instagram/TikTok y canaliza la compra por WhatsApp Business; espera una respuesta y un despacho ágiles.</td><td>Stock fiable por talla, confirmación inmediata y trazabilidad logística.</td></tr>
+            <tr><td><strong>X1-C · Cliente de tienda física</strong></td><td>Acude al local de Lima para inspeccionar materiales, validar la talla y recibir asesoría técnica antes de comprar.</td><td>Atención fluida y confirmación de existencias sin búsquedas manuales en trastienda.</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="stats-row">
         <div class="stat-box"><span class="n">9</span><span class="l">entrevistas a usuarios · 3 por perfil</span></div>
+        <div class="stat-box accent-box"><span class="n">60</span><span class="l">registros agrupados por afinidad</span></div>
         <div class="stat-box accent-box"><span class="n">42</span><span class="l">ideas generadas y clasificadas</span></div>
         <div class="stat-box"><span class="n">3</span><span class="l">prototipos priorizados</span></div>
         <div class="stat-box accent-box"><span class="n">6</span><span class="l">usuarios en las pruebas · 2 por perfil</span></div>
       </div>
 
       <div class="section-title">9.2 Fases del proceso Design Thinking</div>
+      <nav class="dt-phase-nav" aria-label="Navegar por las fases de Design Thinking">
+        <a href="#dt-empatizar"><span>Fase 1</span>Empatizar</a>
+        <a href="#dt-definir"><span>Fase 2</span>Definir</a>
+        <a href="#dt-idear"><span>Fase 3</span>Idear</a>
+        <a href="#dt-prototipar"><span>Fase 4</span>Prototipar</a>
+        <a href="#dt-evaluar"><span>Fase 5</span>Evaluar</a>
+      </nav>
       <div class="timeline">
-        <div class="tl-item">
+        <div class="tl-item" id="dt-empatizar">
           <div class="tl-dot">1</div>
           <div class="tl-content">
             <h4>Empatizar · Investigar la experiencia</h4>
+            <div class="dt-methods" aria-label="Métodos de la fase Empatizar">
+              <span class="dt-methods-label">Métodos aplicados</span>
+              <span>Entrevistas en profundidad · método 3</span><span>Mapa de empatía · método 6</span><span>Customer Journey Map · método 7</span>
+            </div>
             <p>Se realizaron nueve entrevistas semiestructuradas (tres por perfil) en setiembre y octubre de 2026, con preguntas de seguimiento “¿por qué?”. Se elaboraron un mapa de empatía y un recorrido del comprador omnicanal.</p>
             <p><strong>Hallazgo:</strong> el dolor no es solo la falta de stock: también afecta la confianza la cancelación posterior al pago, la demora en confirmar y la preocupación por la autenticidad y el estado de la caja. El recorrido identifica demoras de consulta de 10–25 minutos y riesgo de sobreasignar una unidad entre canales.</p>
+            <details class="dt-detail">
+              <summary>Explorar las entrevistas, el mapa de empatía y el recorrido</summary>
+              <div class="dt-detail-body">
+                <div class="dt-grid-3">
+                  <article class="dt-card"><span class="dt-label">Técnica 1.1 · Entrevistas</span><h4>Profundizar en incidentes reales</h4><p>Nueve entrevistas individuales, tres por perfil, usaron preguntas reiteradas de “¿por qué?” para descubrir necesidades detrás de las solicitudes iniciales.</p></article>
+                  <article class="dt-card"><span class="dt-label">Técnica 1.2 · Mapa de empatía</span><h4>Relacionar conducta y emoción</h4><p>Se consolidaron patrones sobre lo que los compradores dicen, hacen, piensan y sienten en los canales de venta.</p></article>
+                  <article class="dt-card"><span class="dt-label">Técnica 1.3 · Customer Journey</span><h4>Seguir la compra omnicanal</h4><p>Se modeló el recorrido de X1-B, expuesto a quiebres de inventario después de transferir el dinero.</p></article>
+                </div>
+                <div class="dt-grid-3">
+                  <div class="dt-quote"><strong>X1-A:</strong> teme que una caja deteriorada o la falta de evidencia de autenticidad reduzca el valor de su colección.</div>
+                  <div class="dt-quote"><strong>X1-B:</strong> relata una talla confirmada por mensajería que se agotó después de hacer la transferencia.</div>
+                  <div class="dt-quote"><strong>X1-C:</strong> describe esperas de más de diez minutos mientras se busca una talla en almacén.</div>
+                </div>
+                <h4>Mapa de empatía consolidado</h4>
+                <div class="dt-grid-4">
+                  <article class="dt-card"><span class="dt-label">Dice</span><p>Pregunta por originalidad y comprobantes, pide que separen el par al transferir, reclama demoras por WhatsApp y exige que la caja llegue sin golpes.</p></article>
+                  <article class="dt-card"><span class="dt-label">Hace</span><p>Monitorea catálogos de Instagram/TikTok, compara precios con competidores, archiva comprobantes e inspecciona foros y reseñas antes de pagar.</p></article>
+                  <article class="dt-card"><span class="dt-label">Piensa</span><p>Cuestiona la seguridad del pago anticipado sin ver el producto, teme la cancelación posterior al abono e interpreta desconocer el stock como desorden operativo.</p></article>
+                  <article class="dt-card"><span class="dt-label">Siente</span><p>Ansiedad entre transferencia y confirmación; frustración ante cancelaciones unilaterales; entusiasmo por un lanzamiento codiciado y desconfianza de canales informales.</p></article>
+                </div>
+                <h4>Recorrido de X1-B: del descubrimiento a la ruptura</h4>
+                <div class="dt-journey-grid">
+                  <article class="dt-journey-card"><span class="dt-label">01 · Descubre</span><h4>Instagram / TikTok</h4><span class="dt-mood">Emoción +2</span><p>No ve existencias precisas por talla.</p></article>
+                  <article class="dt-journey-card"><span class="dt-label">02 · Consulta</span><h4>WhatsApp Business</h4><span class="dt-mood">Emoción 0</span><p>La verificación manual puede tardar 10–25 minutos.</p></article>
+                  <article class="dt-journey-card"><span class="dt-label">03 · Transfiere</span><h4>Banco + mensajería</h4><span class="dt-mood">Emoción −1</span><p>No hay bloqueo provisional durante el pago.</p></article>
+                  <article class="dt-journey-card"><span class="dt-label">04 · Espera</span><h4>Validación de orden</h4><span class="dt-mood">Emoción −2</span><p>Otra venta puede consumir la misma unidad.</p></article>
+                  <article class="dt-journey-card"><span class="dt-label">05 · Se rompe</span><h4>Cancelación / reembolso</h4><span class="dt-mood">Emoción −3</span><p>La devolución demora y se deteriora la confianza.</p></article>
+                </div>
+                <p class="dt-source-caption">Los niveles emocionales reflejan la escala cualitativa del recorrido fuente; no son una medición psicométrica.</p>
+                <details class="dt-detail">
+                  <summary>Ver la matriz completa del recorrido: acción, canal y punto de dolor</summary>
+                  <div class="dt-detail-body">
+                    <div class="table-wrap">
+                      <table>
+                        <thead><tr><th>Etapa</th><th>Acción de X1-B</th><th>Punto de contacto</th><th>Emoción</th><th>Punto de dolor</th></tr></thead>
+                        <tbody>
+                          <tr><td>1 · Descubrimiento</td><td>Identifica un lanzamiento en publicaciones dinámicas.</td><td>Instagram / TikTok</td><td>Favorable (+2)</td><td>La publicación no explica existencias por talla.</td></tr>
+                          <tr><td>2 · Indagación</td><td>Pregunta precio y disponibilidad exacta.</td><td>WhatsApp Business</td><td>Neutro (0)</td><td>Comprobar manualmente en trastienda puede tardar 10–25 minutos.</td></tr>
+                          <tr><td>3 · Transacción</td><td>Transfiere después de la ratificación verbal.</td><td>Aplicativo bancario / WhatsApp</td><td>Decreciente (−1)</td><td>No hay inmovilización provisional durante el pago.</td></tr>
+                          <tr><td>4 · Validación</td><td>Envía el comprobante y espera la orden y guía de despacho.</td><td>WhatsApp Business</td><td>Deficiente (−2)</td><td>Una venta en tienda o en otro canal puede asignar la misma unidad.</td></tr>
+                          <tr><td>5 · Ruptura del flujo</td><td>Recibe aviso de agotamiento y se le solicitan datos para reembolso.</td><td>WhatsApp Business</td><td>Crítico (−3)</td><td>Se demora la devolución y se deteriora la lealtad.</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </details>
           </div>
         </div>
-        <div class="tl-item">
+        <div class="tl-item" id="dt-definir">
           <div class="tl-dot">2</div>
           <div class="tl-content">
             <h4>Definir · Sintetizar los problemas del cliente</h4>
+            <div class="dt-methods" aria-label="Métodos de la fase Definir">
+              <span class="dt-methods-label">Métodos aplicados</span>
+              <span>Diagrama de afinidad · método 5</span><span>POV + checklist · métodos 9–10</span><span>Preguntas HMW · método 11</span>
+            </div>
             <p>Sesenta registros de entrevistas e incidentes se organizaron en cuatro clústeres:</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Clúster</th><th>Registros</th><th>Fricción principal</th></tr></thead>
                 <tbody>
-                  <tr><td>Autenticidad e integridad física</td><td>16</td><td>Dudas de procedencia y daño de la caja.</td></tr>
-                  <tr><td>Inmediatez y certeza del inventario</td><td>21</td><td>Confirmaciones tardías y riesgo de venta duplicada.</td></tr>
-                  <tr><td>Agilidad en punto de venta</td><td>13</td><td>Demoras buscando productos sin ubicaciones codificadas.</td></tr>
-                  <tr><td>Transparencia postventa</td><td>10</td><td>Falta de evidencia previa al despacho y notificaciones.</td></tr>
+                  <tr><td>Autenticidad e integridad física</td><td>16</td><td>X1-A: dudas sobre origen/serie y daño de cajas por embalaje insuficiente.</td></tr>
+                  <tr><td>Inmediatez y certeza del inventario</td><td>21</td><td>X1-B: atención tardía, confirmación verbal y riesgo de venta duplicada.</td></tr>
+                  <tr><td>Agilidad en punto de venta</td><td>13</td><td>X1-C: búsqueda manual en trastienda y falta de ubicaciones codificadas.</td></tr>
+                  <tr><td>Transparencia postventa</td><td>10</td><td>Transversal: falta de evidencia visual antes del despacho y avisos automáticos.</td></tr>
+                  <tr><th>Total</th><th>60</th><td>Afirmaciones e incidentes agrupados a partir de las nueve entrevistas.</td></tr>
                 </tbody>
               </table>
             </div>
             <p>Los puntos de vista plantean que el coleccionista necesita verificar autenticidad y empaque; el comprador digital, ver stock y reservar la pieza; y el cliente de tienda, consultar disponibilidad y ubicación en menos de dos minutos. Estas necesidades se transformaron en tres preguntas “¿Cómo podríamos...?” para guiar la ideación.</p>
+            <details class="dt-detail">
+              <summary>Ver los POV y las preguntas “¿Cómo podríamos...?”</summary>
+              <div class="dt-detail-body">
+                <h4>POV · necesidad y motivo</h4>
+                <div class="dt-grid-3">
+                  <article class="dt-card"><span class="dt-label">POV-1 · X1-A</span><p>El coleccionista necesita comprobar autenticidad y estado del empaque antes de recibir el par, porque su compra tiene valor patrimonial y puede perderlo si hay daños o dudas de procedencia.</p></article>
+                  <article class="dt-card"><span class="dt-label">POV-2 · X1-B</span><p>El comprador digital necesita ver stock real por talla y obtener una reserva formal en no más de cinco minutos, porque las demoras y cancelaciones posteriores al pago rompen su confianza.</p></article>
+                  <article class="dt-card"><span class="dt-label">POV-3 · X1-C</span><p>El cliente presencial necesita que el asesor confirme talla y ubicación en menos de dos minutos, porque las esperas prolongadas provocan abandono de la compra en tienda.</p></article>
+                </div>
+                <h4>HMW · retos de diseño derivados de los POV</h4>
+                <div class="dt-grid-3">
+                  <article class="dt-card dt-question"><span class="dt-label">HMW-1 · Autenticidad</span><p>¿Cómo hacer verificables la originalidad y el buen estado de la caja antes de que el coleccionista reciba su compra?</p></article>
+                  <article class="dt-card dt-question"><span class="dt-label">HMW-2 · Omnicanal</span><p>¿Cómo dar certeza del stock y evitar que otro canal venda la unidad mientras el comprador paga?</p></article>
+                  <article class="dt-card dt-question"><span class="dt-label">HMW-3 · Tienda</span><p>¿Cómo ayudar al asesor a encontrar la talla disponible y su ubicación sin búsquedas en trastienda?</p></article>
+                </div>
+                <h4>Checklist crítica aplicada a los POV</h4>
+                <div class="dt-grid-3">
+                  <article class="dt-card"><span class="dt-label">Centrada en personas</span><p>La formulación representa necesidades humanas genuinas, no solo una incidencia técnica.</p></article>
+                  <article class="dt-card"><span class="dt-label">Sin solución predefinida</span><p>El enunciado evita imponer una tecnología concreta antes de idear alternativas.</p></article>
+                  <article class="dt-card"><span class="dt-label">Abierta a explorar</span><p>El marco es suficientemente acotado para orientar, pero permite varias respuestas creativas.</p></article>
+                </div>
+                <div class="dt-note"><strong>Distinción para definir requisitos:</strong> el POV-2 fija como necesidad formalizar la reserva en ≤5 minutos; la solución ideada mantiene bloqueado el stock durante 15 minutos para permitir el pago. Son métricas distintas (tiempo de confirmación frente a vigencia del bloqueo) y conviene conservar esa distinción al validar requisitos.</div>
+              </div>
+            </details>
           </div>
         </div>
-        <div class="tl-item">
+        <div class="tl-item" id="dt-idear">
           <div class="tl-dot">3</div>
           <div class="tl-content">
             <h4>Idear · Explorar y priorizar soluciones</h4>
+            <div class="dt-methods" aria-label="Métodos de la fase Idear">
+              <span class="dt-methods-label">Métodos aplicados</span>
+              <span>Brainstorming/facilitación · métodos 12–13</span><span>SCAMPER · material UNTELS</span><span>Card sorting/selección · método 14</span>
+            </div>
             <p>Una sesión colaborativa de 45 minutos generó 42 ideas; se aplicaron brainstorming, SCAMPER, clasificación y votación ponderada por impacto y viabilidad. Se priorizaron cuatro conceptos:</p>
             <ul>
               <li>Reserva temporal de 15 minutos y catálogo sincronizado para evitar que otros canales vendan la misma unidad.</li>
@@ -2049,25 +2285,79 @@
               <li>Consulta rápida de stock y coordenadas Pasillo–Estante–Nivel.</li>
               <li>Notificaciones automatizadas sobre eventos logísticos de la orden.</li>
             </ul>
+            <details class="dt-detail">
+              <summary>Explorar las ideas por reto y las siete operaciones SCAMPER</summary>
+              <div class="dt-detail-body">
+                <span class="dt-label">Técnica 3.1 · Brainstorming estructurado</span>
+                <p>En una sesión interdisciplinaria de 45 minutos se suspendió el juicio inicial, se buscaron enfoques diversos y se generaron 42 conceptos junto con interlocutores operativos.</p>
+                <div class="dt-grid-3">
+                  <article class="dt-card"><span class="dt-label">HMW-1 · Autenticidad</span><ul><li>QR individual ligado a una serie interna.</li><li>Cuatro fotos de la caja antes del sellado.</li><li>Doble embalaje para pares selectos.</li><li>Precinto holográfico inviolable.</li></ul></article>
+                  <article class="dt-card"><span class="dt-label">HMW-2 · Certeza omnicanal</span><ul><li>Inventario web sincronizado entre canales.</li><li>Bloqueo temporal de stock al iniciar el pago.</li><li>Enlace desde redes a la talla disponible.</li><li>Avisos de despacho por mensajería.</li></ul></article>
+                  <article class="dt-card"><span class="dt-label">HMW-3 · Agilidad en tienda</span><ul><li>Consulta móvil por código de barras/QR.</li><li>Ubicación Pasillo–Estante–Nivel.</li><li>Terminal de consulta en mostrador.</li><li>Señal visual para stock crítico.</li></ul></article>
+                </div>
+                <p class="dt-source-caption">Estas 12 ideas representan las cuatro alternativas descritas para cada HMW; no constituyen el inventario completo de las 42 propuestas.</p>
+                <h4>Técnica 3.2 · SCAMPER</h4>
+                <div class="dt-scamper-grid">
+                  <article class="dt-card"><span class="dt-label">S · Sustituir</span><p>Cambiar hojas dispersas por identificación unificada QR/DataMatrix por artículo.</p></article>
+                  <article class="dt-card"><span class="dt-label">C · Combinar</span><p>Unir boleta, certificado de procedencia y fotos de calidad en un enlace seguro.</p></article>
+                  <article class="dt-card"><span class="dt-label">A · Adaptar</span><p>Adaptar la reserva temporal de ticketing para proteger la unidad mientras se completa el pago.</p></article>
+                  <article class="dt-card"><span class="dt-label">M · Modificar</span><p>Reforzar el embalaje y añadir inspección fotográfica antes de envolver el producto.</p></article>
+                  <article class="dt-card"><span class="dt-label">P · Poner en otros usos</span><p>Usar terminales móviles de almacén como consulta asistida en tienda.</p></article>
+                  <article class="dt-card"><span class="dt-label">E · Eliminar</span><p>Eliminar la búsqueda a ciegas y las confirmaciones de inventario sin respaldo.</p></article>
+                  <article class="dt-card"><span class="dt-label">R · Reorganizar</span><p>Condicionar la salida y el etiquetado del courier a la validación gráfica previa.</p></article>
+                </div>
+                <h4>Técnica 3.3 · Card sorting y voto impacto–viabilidad</h4>
+                <p>Las propuestas se agruparon y compararon por satisfacción del cliente, factibilidad tecnológica y presupuesto. La selección final produjo cuatro soluciones nucleares: reserva temporal, certificado QR con fotos, consulta en mostrador y mensajería automatizada de eventos logísticos.</p>
+              </div>
+            </details>
           </div>
         </div>
-        <div class="tl-item">
+        <div class="tl-item" id="dt-prototipar">
           <div class="tl-dot">4</div>
           <div class="tl-content">
             <h4>Prototipar · Hacer tangible la experiencia</h4>
+            <div class="dt-methods" aria-label="Métodos de la fase Prototipar">
+              <span class="dt-methods-label">Métodos aplicados</span>
+              <span>Prototipos para evaluar · método 16</span><span>Storyboard · material UNTELS</span><span>Role playing · método 15</span>
+            </div>
             <ul>
               <li><strong>Prototipo A:</strong> wireframe móvil en Figma con tallas disponibles y temporizador de reserva.</li>
               <li><strong>Prototipo B:</strong> certificado QR con identificador del producto, calificación del empaque y cuatro fotografías.</li>
               <li><strong>Prototipo C:</strong> interfaz simplificada de consulta en mostrador con existencias y ubicación física.</li>
             </ul>
-            <p>El storyboard muestra el recorrido desde el descubrimiento en redes sociales hasta el despacho. Un role playing en tienda simuló una compra digital concurrente sobre la última unidad; la prueba destacó el valor de ver el estado de stock y usar ubicaciones codificadas.</p>
+            <p>El storyboard sigue el recorrido desde el descubrimiento en redes sociales hasta el despacho. La cuarta solución priorizada —mensajería logística— es transversal; el documento describe tres prototipos específicos.</p>
+            <details class="dt-detail">
+              <summary>Ver qué modela cada prototipo y el storyboard de seis momentos</summary>
+              <div class="dt-detail-body">
+                <div class="dt-grid-3">
+                  <article class="dt-card"><span class="dt-label">Prototipo A · X1-B</span><h4>Interfaz móvil de reserva</h4><p>Wireframe interactivo de media-alta fidelidad en Figma: acceso desde redes, selector de talla con disponibilidad y acción para reservar durante 15 minutos.</p><a class="source-note" href="prototipo-reserva.html">Abrir demostración web de reserva →</a></article>
+                  <article class="dt-card"><span class="dt-label">Prototipo B · X1-A</span><h4>Certificado y auditoría</h4><p>Tarjeta física/digital con QR exclusivo. El portal asociado mostraría identificador único, calificación del empaque de 1 a 10, fecha de certificación y cuatro fotos previas al sellado.</p></article>
+                  <article class="dt-card"><span class="dt-label">Prototipo C · X1-C</span><h4>Consulta rápida en salón</h4><p>Vista simplificada para terminal de mostrador, diseñada para responder en menos de dos segundos con stock y ubicación, por ejemplo P02-E03-N01.</p></article>
+                </div>
+                <span class="dt-label">Técnica 4.2 · Storyboard omnicanal</span>
+                <div class="dt-storyboard">
+                  <article class="dt-card"><span class="dt-step-number">1</span><h4>Descubrimiento</h4><p>El cliente ve un lanzamiento en redes y abre el enlace.</p></article>
+                  <article class="dt-card"><span class="dt-step-number">2</span><h4>Verificación</h4><p>Selecciona su talla (ejemplo de storyboard: US 9.5) y ve la disponibilidad confirmada.</p></article>
+                  <article class="dt-card"><span class="dt-step-number">3</span><h4>Reserva</h4><p>Presiona “Reservar por 15 min”; comienza la cuenta regresiva y el stock se inmoviliza frente a otros canales.</p></article>
+                  <article class="dt-card"><span class="dt-step-number">4</span><h4>Pago</h4><p>Transfiere y remite el comprobante dentro del periodo protegido.</p></article>
+                  <article class="dt-card"><span class="dt-step-number">5</span><h4>Control</h4><p>Antes de la salida del courier, recibe aviso automático, fotos de la caja y enlace a la credencial QR.</p></article>
+                  <article class="dt-card"><span class="dt-step-number">6</span><h4>Despacho</h4><p>Recibe el paquete en buenas condiciones y comparte la experiencia con comunidades de coleccionistas.</p></article>
+                </div>
+                <span class="dt-label">Técnica 4.3 · Role playing en tienda</span>
+                <div class="dt-note">La simulación recreó la venta concurrente de la última unidad: una persona asumió el rol de X1-C en el local mientras otra procesaba la compra digital de X1-B. La pantalla de estado redujo la tensión entre canales y la coordenada codificada convirtió la búsqueda en una ruta directa por almacén.</div>
+              </div>
+            </details>
           </div>
         </div>
-        <div class="tl-item">
+        <div class="tl-item" id="dt-evaluar">
           <div class="tl-dot">5</div>
           <div class="tl-content">
             <h4>Evaluar · Probar con usuarios y ajustar</h4>
-            <p>Se hicieron pruebas controladas con seis usuarios (dos por perfil). Los resultados reportados para los prototipos fueron:</p>
+            <div class="dt-methods" aria-label="Métodos de la fase Evaluar">
+              <span class="dt-methods-label">Métodos aplicados</span>
+              <span>Pruebas de usabilidad · método 17</span><span>Malla receptora · método 19</span><span>Iteración y refinamiento de requisitos</span>
+            </div>
+            <p>Durante la marcha blanca se realizaron pruebas controladas con seis usuarios representativos (dos por perfil). Los casos cubrieron consulta, reserva temporal, verificación documental y atención en mostrador; se observaron tiempos operativos, respuestas de uso y valoración de los prototipos.</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Perfil / indicador</th><th>Línea base reportada</th><th>Con prototipo</th><th>Valoración</th></tr></thead>
@@ -2080,21 +2370,49 @@
               </table>
             </div>
             <p>El feedback destacó la tranquilidad de ver el stock, el temporizador y el certificado. Se pidió agrandar el botón móvil y hacer más visible el enlace al peritaje. Como iteraciones, el documento registra ampliar el área táctil y permitir una extensión de cinco minutos tras cargar el comprobante; formalizar cuatro fotos vinculadas a la orden; y habilitar consulta de stock y ubicación junto al asesor.</p>
+            <details class="dt-detail">
+              <summary>Explorar la malla de feedback y los ajustes de requisitos</summary>
+              <div class="dt-detail-body">
+                <span class="dt-label">Técnica 5.2 · Malla receptora de información</span>
+                <div class="dt-feedback-grid">
+                  <article class="dt-card dt-feedback-positive"><span class="dt-label">✓ Aspectos positivos</span><ul><li>Ver stock antes de transferir aporta certidumbre.</li><li>El temporizador reduce estrés durante el pago.</li><li>El QR comunica seriedad y confianza.</li></ul></article>
+                  <article class="dt-card dt-feedback-improve"><span class="dt-label">↗ Críticas constructivas</span><ul><li>El botón de reserva debía ser mayor en pantallas compactas.</li><li>El enlace al peritaje necesitaba mayor visibilidad.</li></ul></article>
+                  <article class="dt-card dt-feedback-question"><span class="dt-label">? Dudas formuladas</span><ul><li>¿Qué pasa si la validación bancaria supera los 15 minutos?</li><li>¿Se puede transferir el certificado si el par se revende?</li></ul></article>
+                  <article class="dt-card dt-feedback-idea"><span class="dt-label">✦ Nuevas ideas</span><ul><li>Enviar la galería del producto por WhatsApp al salir de almacén.</li><li>Mostrar consulta rápida de stock al cliente en mostrador.</li></ul></article>
+                </div>
+                <span class="dt-label">Técnica 5.3 · Iterar y refinar requisitos</span>
+                <div class="dt-grid-3">
+                  <article class="dt-card"><span class="dt-label">X1-B · Móvil</span><p>Aumentar el área táctil del botón y permitir cinco minutos adicionales tras cargar la constancia de pago.</p></article>
+                  <article class="dt-card"><span class="dt-label">X1-A · Pre-despacho</span><p>Registrar cuatro fotos de producto y empaque ligadas a la orden y enviarlas al comprador por mensajería.</p></article>
+                  <article class="dt-card"><span class="dt-label">X1-C · Tienda</span><p>Habilitar la verificación de stock y código de ubicación junto con el asesor en el mostrador.</p></article>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </div>
 
-      <div class="section-title">9.3 Articulación con PMBOK y límites de implementación</div>
+      <div class="section-title">9.3 Integración metodológica con PMBOK</div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Área de gestión</th><th>Aporte de PMBOK</th><th>Aporte de Design Thinking</th><th>Aplicación en el proyecto</th></tr></thead>
           <tbody>
             <tr><td>Alcance</td><td>EDT y control formal de cambios.</td><td>Validar necesidades con los perfiles de clientes.</td><td>Priorizar funciones que resuelvan fricciones reales y llevar cambios por aprobación.</td></tr>
-            <tr><td>Calidad</td><td>Criterios técnicos cuantitativos.</td><td>Pruebas de facilidad de uso y confianza.</td><td>Combinar rendimiento del sistema con una experiencia de compra clara.</td></tr>
-            <tr><td>Riesgos</td><td>Identificar y planificar respuestas a riesgos.</td><td>Probar prototipos antes de construir toda la solución.</td><td>Reducir incertidumbre de adopción y reproceso.</td></tr>
-            <tr><td>Interesados</td><td>Gestionar patrocinadores y equipo interno.</td><td>Entender el contexto de los compradores.</td><td>Conectar la operación de almacén con las expectativas de cada canal.</td></tr>
+            <tr><td>Calidad</td><td>Disponibilidad objetivo ≥99% y respuesta de base de datos &lt;10 s.</td><td>Comprobar facilidad de uso, tranquilidad al pagar y confianza.</td><td>Vincular rendimiento técnico con experiencia comercial verificable.</td></tr>
+            <tr><td>Riesgos</td><td>Matriz de impacto/probabilidad y reservas de contingencia.</td><td>Probar prototipos para detectar rechazo y fricciones temprano.</td><td>Reducir riesgo de baja adopción y reproceso; no supone un retorno garantizado.</td></tr>
+            <tr><td>Interesados</td><td>Cuadrículas de poder/interés y planes de comunicación.</td><td>Inmersión en expectativas del comprador final.</td><td>Alinear almacén y canales con las necesidades de cada segmento.</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="section-title">9.4 Conclusiones del capítulo</div>
+      <div class="dt-grid-3">
+        <article class="dt-card dt-conclusion"><span class="dt-step-number">01</span><h4>La experiencia también es parte de la solución</h4><p>La trazabilidad logística puede aportar valor de marca cuando resuelve autenticidad, incertidumbre y cuidado del producto percibidos por el comprador.</p></article>
+        <article class="dt-card dt-conclusion"><span class="dt-step-number">02</span><h4>Los prototipos orientan, no garantizan resultados</h4><p>La fuente reporta 15,0 a 1,8 min para confirmar una reserva y 6,5 min a 8 s para localizar una talla; el 0% de duplicidad solo se observó en la muestra probada. Se requiere validación operativa más amplia antes de afirmar impactos sostenidos.</p></article>
+        <article class="dt-card dt-conclusion"><span class="dt-step-number">03</span><h4>Las ideas deben pasar por control de cambios</h4><p>Reservas, certificados, fotos y mensajería deben confirmar requisitos, alcance, costo y aprobación antes de incorporarse a la línea base.</p></article>
+      </div>
+      <div class="source-note" role="note">
+        <strong>Lectura financiera prudente:</strong> validar necesidades de usuario puede reducir incertidumbre de adopción, pero no demuestra por sí solo que se recuperará el valor anual en riesgo de S/ 51.252 ni sustituye una evaluación financiera.
       </div>
 
       <div class="callout" style="font-style:normal;font-size:0.88rem;">
