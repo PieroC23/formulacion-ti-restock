@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tabla maestra de 48 observaciones agrupadas en cinco clústeres para el diagrama de afinidad de Restock." />
+  <title>Tabla maestra de observaciones | Restock E.I.R.L.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --beige-100: #fdf8f2;
+      --beige-200: #f5ece0;
+      --beige-300: #e8d5be;
+      --beige-400: #d4b896;
+      --brown-800: #5c3d20;
+      --brown-900: #3e2510;
+      --accent: #c47d3c;
+      --text-dark: #2d1f0e;
+      --text-mid: #5a4030;
+      --text-light: #8b6b4a;
+    }
+    body {
+      margin: 0;
+      background: var(--beige-100);
+      color: var(--text-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: var(--brown-800); }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem max(1rem, calc((100% - 1120px) / 2));
+      background: var(--brown-800);
+      color: var(--beige-100);
+    }
+    .brand { color: inherit; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+    .back-link { color: var(--beige-100); font-size: 0.9rem; }
+    main { width: min(100% - 2rem, 1120px); margin: 2rem auto 4rem; }
+    .eyebrow { color: var(--text-light); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    h1 { margin: 0.25rem 0 0.75rem; color: var(--brown-900); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    h2 { margin: 0 0 0.5rem; color: var(--brown-800); font-size: 1.35rem; }
+    p { margin: 0.5rem 0 0.8rem; }
+    .lead { max-width: 76ch; color: var(--text-mid); font-size: 1.05rem; }
+    .summary, .source-note {
+      margin: 1.1rem 0;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--beige-300);
+      border-radius: 12px;
+      background: #fffdf9;
+    }
+    .cluster-counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.65rem; margin-top: 0.8rem; }
+    .cluster-count { padding: 0.7rem; border-radius: 8px; background: var(--beige-100); color: var(--text-mid); font-size: 0.82rem; }
+    .cluster-count strong { display: block; color: var(--brown-800); font-size: 1.15rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--beige-300); border-radius: 10px; background: #fff; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--beige-200); text-align: left; vertical-align: top; }
+    thead th { position: sticky; top: 0; background: var(--brown-800); color: #fff; font-size: 0.85rem; }
+    tbody td { color: var(--text-mid); font-size: 0.9rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .code { color: var(--brown-800); font-weight: 800; white-space: nowrap; }
+    .profile { color: var(--text-light); font-weight: 700; white-space: nowrap; }
+    .cluster-heading th { padding-top: 0.8rem; padding-bottom: 0.8rem; background: var(--beige-200); color: var(--brown-800); font-size: 0.92rem; }
+    .source-note { border-left: 4px solid var(--accent); color: var(--text-mid); overflow-wrap: anywhere; }
+    footer { padding: 1.2rem; border-top: 1px solid var(--beige-300); color: var(--text-light); text-align: center; font-size: 0.86rem; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .top-bar { align-items: flex-start; flex-direction: column; }
+      .cluster-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      th, td { padding: 0.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="index.html">RESTOCK · EXPEDIENTE</a>
+    <a class="back-link" href="index.html#dt-definir">Volver a la fase 2 · Definir</a>
+  </header>
+  <main>
+    <p class="eyebrow">Design Thinking · Fase 2 · Definir</p>
+    <h1>Tabla maestra de 48 observaciones</h1>
+    <p class="lead">Post-its textuales provenientes de nueve entrevistas semiestructuradas —tres participantes por cada perfil X1-A, X1-B y X1-C—, organizados en los cinco clústeres utilizados para el diagrama de afinidad.</p>
+
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Distribución por clúster</h2>
+      <div class="cluster-counts">
+        <div class="cluster-count"><strong>9</strong>Autenticidad y estado físico</div>
+        <div class="cluster-count"><strong>13</strong>Velocidad de respuesta</div>
+        <div class="cluster-count"><strong>13</strong>Certeza de disponibilidad</div>
+        <div class="cluster-count"><strong>6</strong>Experiencia en tienda</div>
+        <div class="cluster-count"><strong>7</strong>Comunicación post-venta</div>
+      </div>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Código</th><th scope="col">Perfil</th><th scope="col">Frase textual del cliente (post-it)</th></tr>
+        </thead>
+        <tbody>
+          <tr class="cluster-heading"><th scope="rowgroup" colspan="3">Autenticidad y estado físico · 9 observaciones</th></tr>
+          <tr><td class="code">OBS-01</td><td class="profile">X1-A</td><td>“Si la caja llega golpeada, el par pierde valor de reventa y yo pierdo plata.”</td></tr>
+          <tr><td class="code">OBS-02</td><td class="profile">X1-A</td><td>“Necesito ver fotos reales del par exacto, no la foto genérica del catálogo.”</td></tr>
+          <tr><td class="code">OBS-03</td><td class="profile">X1-A</td><td>“¿Cómo sé que no es una réplica si no me muestran el serial interno?”</td></tr>
+          <tr><td class="code">OBS-04</td><td class="profile">X1-A</td><td>“En otra tienda me vendieron unas Jordan 4 con la suela amarillenta y no me avisaron.”</td></tr>
+          <tr><td class="code">OBS-05</td><td class="profile">X1-A</td><td>“Para mí la caja es parte del producto, no es solo embalaje.”</td></tr>
+          <tr><td class="code">OBS-06</td><td class="profile">X1-A</td><td>“Me gustaría un certificado digital que valide que es original.”</td></tr>
+          <tr><td class="code">OBS-07</td><td class="profile">X1-B</td><td>“Cuando me dicen ‘original garantizado’ ya no sé si creerles.”</td></tr>
+          <tr><td class="code">OBS-08</td><td class="profile">X1-C</td><td>“Quiero ver el par antes de pagar, no una foto en la pared.”</td></tr>
+          <tr><td class="code">OBS-09</td><td class="profile">X1-C</td><td>“Si el vendedor no me muestra la suela, desconfío.”</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="cluster-heading"><th scope="rowgroup" colspan="3">Velocidad de respuesta · 13 observaciones</th></tr>
+          <tr><td class="code">OBS-10</td><td class="profile">X1-A</td><td>“Me tardaron 20 minutos en contestar y ya me había comprado en otro lado.”</td></tr>
+          <tr><td class="code">OBS-11</td><td class="profile">X1-A</td><td>“Si no me confirman en 10 minutos, asumo que ya no está.”</td></tr>
+          <tr><td class="code">OBS-12</td><td class="profile">X1-B</td><td>“Escribo al WhatsApp y me contestan cuando ya me fui a dormir.”</td></tr>
+          <tr><td class="code">OBS-13</td><td class="profile">X1-B</td><td>“Quiero que la respuesta sea inmediata, no ‘déjame consultar’.”</td></tr>
+          <tr><td class="code">OBS-14</td><td class="profile">X1-B</td><td>“Me cancelaron un pedido 3 horas después de la transferencia.”</td></tr>
+          <tr><td class="code">OBS-15</td><td class="profile">X1-B</td><td>“Si tardan más de 15 minutos, busco en otra tienda.”</td></tr>
+          <tr><td class="code">OBS-16</td><td class="profile">X1-B</td><td>“El mensaje de ‘confirmo disponibilidad’ me genera ansiedad.”</td></tr>
+          <tr><td class="code">OBS-17</td><td class="profile">X1-B</td><td>“Prefiero que me digan ‘no hay’ rápido a que me digan ‘sí’ y luego cancelen.”</td></tr>
+          <tr><td class="code">OBS-18</td><td class="profile">X1-B</td><td>“Cuando veo ‘en línea’ pero nadie me contesta, me frustro.”</td></tr>
+          <tr><td class="code">OBS-19</td><td class="profile">X1-C</td><td>“El vendedor tardó 10 minutos en buscar mi talla y yo de pie esperando.”</td></tr>
+          <tr><td class="code">OBS-20</td><td class="profile">X1-C</td><td>“Si no me atienden rápido, me voy a otra tienda sin comprar.”</td></tr>
+          <tr><td class="code">OBS-21</td><td class="profile">X1-C</td><td>“Ver al vendedor preguntando por WhatsApp al almacén me hace dudar.”</td></tr>
+          <tr><td class="code">OBS-22</td><td class="profile">X1-C</td><td>“Quiero probarme el par en menos de 2 minutos de llegar.”</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="cluster-heading"><th scope="rowgroup" colspan="3">Certeza de disponibilidad · 13 observaciones</th></tr>
+          <tr><td class="code">OBS-23</td><td class="profile">X1-A</td><td>“Me dijeron que había un par y cuando llegó el delivery era otro modelo.”</td></tr>
+          <tr><td class="code">OBS-24</td><td class="profile">X1-A</td><td>“Si el catálogo dice disponible, quiero que sea real y no una foto vieja.”</td></tr>
+          <tr><td class="code">OBS-25</td><td class="profile">X1-A</td><td>“Me cancelaron una reserva que yo ya había pagado por adelantado.”</td></tr>
+          <tr><td class="code">OBS-26</td><td class="profile">X1-B</td><td>“Vi el par en Instagram, escribí, me dijeron que sí, y ya estaba vendido.”</td></tr>
+          <tr><td class="code">OBS-27</td><td class="profile">X1-B</td><td>“El catálogo web se actualiza una vez al día, entonces miente.”</td></tr>
+          <tr><td class="code">OBS-28</td><td class="profile">X1-B</td><td>“Quiero un botón que diga ‘reservar por 15 minutos’ antes de pagar.”</td></tr>
+          <tr><td class="code">OBS-29</td><td class="profile">X1-B</td><td>“Si dos personas compramos el mismo par, ¿quién pierde?”</td></tr>
+          <tr><td class="code">OBS-30</td><td class="profile">X1-B</td><td>“Me da rabia que me digan ‘ya lo vendimos’ después de la transferencia.”</td></tr>
+          <tr><td class="code">OBS-31</td><td class="profile">X1-B</td><td>“Quiero ver el stock real por talla, no un ‘pregunta disponibilidad’.”</td></tr>
+          <tr><td class="code">OBS-32</td><td class="profile">X1-C</td><td>“Me ofrecieron un par en el mostrador y nunca apareció.”</td></tr>
+          <tr><td class="code">OBS-33</td><td class="profile">X1-C</td><td>“El vendedor me dijo ‘tengo talla 9’ y eran dos cajas distintas.”</td></tr>
+          <tr><td class="code">OBS-34</td><td class="profile">X1-C</td><td>“Si el par no está en la tienda, ¿por qué me lo ofrecen?”</td></tr>
+          <tr><td class="code">OBS-35</td><td class="profile">X1-C</td><td>“Confundieron Jordan 1 con Dunk y me trajeron la talla equivocada.”</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="cluster-heading"><th scope="rowgroup" colspan="3">Experiencia en tienda · 6 observaciones</th></tr>
+          <tr><td class="code">OBS-36</td><td class="profile">X1-A</td><td>“Cuando voy al local quiero que todo esté ordenado y visible.”</td></tr>
+          <tr><td class="code">OBS-37</td><td class="profile">X1-C</td><td>“Entrar a una tienda desordenada me hace pensar que el producto también lo está.”</td></tr>
+          <tr><td class="code">OBS-38</td><td class="profile">X1-C</td><td>“Quiero una pantalla donde vea que el vendedor sí tiene el stock.”</td></tr>
+          <tr><td class="code">OBS-39</td><td class="profile">X1-C</td><td>“Las vitrinas cerradas con llave me hacen sentir que me esconden el producto.”</td></tr>
+          <tr><td class="code">OBS-40</td><td class="profile">X1-C</td><td>“Si el asesor duda al buscar mi par, yo dudo de toda la tienda.”</td></tr>
+          <tr><td class="code">OBS-41</td><td class="profile">X1-C</td><td>“Valoro que me asesoren, pero no que me hagan esperar.”</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="cluster-heading"><th scope="rowgroup" colspan="3">Comunicación post-venta · 7 observaciones</th></tr>
+          <tr><td class="code">OBS-42</td><td class="profile">X1-A</td><td>“Nunca me avisaron cuándo llegaba el pedido, tuve que preguntar yo.”</td></tr>
+          <tr><td class="code">OBS-43</td><td class="profile">X1-B</td><td>“Me cancelaron por WhatsApp y ni me devolvieron el dinero ese día.”</td></tr>
+          <tr><td class="code">OBS-44</td><td class="profile">X1-B</td><td>“Quiero una foto del par antes de que lo despachen.”</td></tr>
+          <tr><td class="code">OBS-45</td><td class="profile">X1-C</td><td>“Cuando me equivoqué de talla, el cambio tardó dos semanas.”</td></tr>
+          <tr><td class="code">OBS-46</td><td class="profile">X1-C</td><td>“No tengo un número de pedido para hacer seguimiento.”</td></tr>
+          <tr><td class="code">OBS-47</td><td class="profile">X1-C</td><td>“Dejé un comentario negativo en Instagram y nadie me respondió.”</td></tr>
+          <tr><td class="code">OBS-48</td><td class="profile">X1-C</td><td>“Quiero que me contacten proactivamente si algo falla con mi pedido.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="source-note">
+      <strong>Fuente y alcance:</strong> Tabla_Maestra_48_Observaciones_Restock.pdf. La fuente describe las 48 observaciones como post-its derivados de nueve entrevistas semiestructuradas, tres por perfil, realizadas entre setiembre y octubre de 2026. Indica que cada observación corresponde a un post-it individual conforme al Método 4 de Stanford.
+    </aside>
+  </main>
+  <footer>Restock E.I.R.L. · Fase Definir · Diagrama de afinidad</footer>
+</body>
+</html>
