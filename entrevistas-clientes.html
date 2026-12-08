@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Preguntas y respuestas resumidas de las entrevistas semiestructuradas a clientes de Restock, organizadas por perfil." />
+  <title>Entrevistas a clientes | Restock E.I.R.L.</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --beige-100: #fdf8f2;
+      --beige-200: #f5ece0;
+      --beige-300: #e8d5be;
+      --beige-400: #d4b896;
+      --brown-800: #5c3d20;
+      --brown-900: #3e2510;
+      --accent: #c47d3c;
+      --text-dark: #2d1f0e;
+      --text-mid: #5a4030;
+      --text-light: #8b6b4a;
+    }
+    body {
+      margin: 0;
+      background: var(--beige-100);
+      color: var(--text-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    a { color: var(--brown-800); }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem max(1rem, calc((100% - 1040px) / 2));
+      background: var(--brown-800);
+      color: var(--beige-100);
+    }
+    .brand { color: inherit; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; }
+    .back-link { color: var(--beige-100); font-size: 0.9rem; }
+    main { width: min(100% - 2rem, 920px); margin: 2rem auto 4rem; }
+    .eyebrow { color: var(--text-light); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .source-note { overflow-wrap: anywhere; }
+    h1 { margin: 0.25rem 0 0.75rem; color: var(--brown-900); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    h2 { margin: 0 0 0.5rem; color: var(--brown-800); font-size: 1.5rem; }
+    h3 { margin: 1.15rem 0 0.4rem; color: var(--brown-800); font-size: 1.05rem; }
+    p { margin: 0.5rem 0 0.8rem; }
+    .lead { max-width: 72ch; color: var(--text-mid); font-size: 1.08rem; }
+    .method, .notice, .profile {
+      margin: 1.25rem 0;
+      border: 1px solid var(--beige-300);
+      border-radius: 12px;
+      background: #fffdf9;
+      box-shadow: 0 3px 14px rgba(100, 60, 20, 0.06);
+    }
+    .method, .notice { padding: 1rem 1.2rem; }
+    .method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .method-item { padding: 0.7rem; border-radius: 8px; background: var(--beige-100); }
+    .method-item strong { display: block; color: var(--brown-800); }
+    .notice { border-left: 4px solid var(--accent); color: var(--text-mid); }
+    .profile { padding: clamp(1rem, 3vw, 1.6rem); }
+    .profile-header { padding-bottom: 0.8rem; border-bottom: 1px solid var(--beige-300); }
+    .profile-tag { display: inline-block; margin-bottom: 0.25rem; color: var(--text-light); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .channel { color: var(--text-light); font-size: 0.9rem; }
+    .interview { padding: 0.8rem 0 0.2rem; }
+    .question { color: var(--text-mid); font-weight: 700; }
+    blockquote {
+      margin: 0.5rem 0 0;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--beige-100);
+      color: var(--text-dark);
+    }
+    footer { padding: 1.2rem; border-top: 1px solid var(--beige-300); color: var(--text-light); text-align: center; font-size: 0.86rem; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 640px) {
+      .top-bar { align-items: flex-start; flex-direction: column; }
+      .method-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="index.html">RESTOCK · EXPEDIENTE</a>
+    <a class="back-link" href="index.html#dt-empatizar">Volver a la fase Empatizar</a>
+  </header>
+  <main>
+    <p class="eyebrow">Design Thinking · Fase Empatizar</p>
+    <h1>Entrevistas a clientes</h1>
+    <p class="lead">Preguntas y respuestas resumidas de las entrevistas semiestructuradas, organizadas según los tres perfiles de compra identificados en el proyecto.</p>
+
+    <section class="method" aria-labelledby="ficha-title">
+      <h2 id="ficha-title">Ficha de aplicación</h2>
+      <div class="method-grid">
+        <div class="method-item"><strong>Participantes</strong>9 clientes: 3 por perfil (X1-A, X1-B y X1-C).</div>
+        <div class="method-item"><strong>Duración estimada</strong>15 a 20 minutos por entrevista.</div>
+        <div class="method-item"><strong>Enfoque</strong>Experiencias reales, preguntas conversacionales y seguimiento de “¿por qué?”.</div>
+      </div>
+      <p>La guía buscó conocer cómo compran los clientes y qué dificultades encuentran al confirmar existencias, confiar en la autenticidad y el estado del producto, reservar y coordinar el despacho. Las preguntas se adaptaron a los canales y necesidades de cada perfil; no se plantearon como una evaluación de los entrevistados ni como una presentación anticipada de una solución.</p>
+    </section>
+
+    <aside class="notice">
+      <strong>Alcance de las respuestas:</strong> el documento fuente presenta respuestas a modo de resumen. A continuación se conservan las preguntas y las respuestas atribuidas a los códigos anónimos C1-C9; no son transcripciones completas de cada entrevista ni representan necesariamente a todas las personas de su perfil.
+    </aside>
+
+    <section class="profile" id="perfil-x1-a" aria-labelledby="x1-a-title">
+      <header class="profile-header">
+        <span class="profile-tag">Perfil X1-A</span>
+        <h2 id="x1-a-title">El coleccionista exigente</h2>
+        <p class="channel">Participantes: C1, C2 y C3 · Canales: web e Instagram</p>
+      </header>
+      <article class="interview">
+        <h3>1. Confianza en la autenticidad · Cliente C1</h3>
+        <p class="question">Pregunta: Cuando vas a comprar un par caro o de lanzamiento por internet, ¿qué es lo primero que te hace dudar antes de transferir?</p>
+        <blockquote>“Siempre te queda la duda de si de verdad es original o si te van a mandar una réplica bien hecha. Cuando vas a soltar 1,500 o 2,000 soles por unas Jordan, no basta con que te digan por chat ‘tranquilo, es 100 % original’; uno quiere ver algo concreto que respalde que ese par sí fue revisado.”</blockquote>
+      </article>
+      <article class="interview">
+        <h3>2. Cuidado de la caja original · Cliente C2</h3>
+        <p class="question">Pregunta: ¿Te ha pasado últimamente que algún par de colección te llegue maltratado o con la caja dañada? ¿Cómo fue?</p>
+        <blockquote>“La última vez que compré unas Jordan 4, me llegaron con la caja golpeada en las esquinas porque solo la metieron en una bolsa. No es solo el zapato, es la colección; si la caja viene chancada pierde valor al toque. Si no confío en que me lo van a cuidar bien, prefiero buscar en otro lado.”</blockquote>
+      </article>
+      <article class="interview">
+        <h3>3. Revisión antes del envío · Cliente C3</h3>
+        <p class="question">Pregunta: ¿Qué necesitarías que te manden antes de despachar tu pedido para quedarte tranquilo?</p>
+        <blockquote>“Con que me manden fotos reales de mi par y de los cuatro lados de la caja antes de cerrarla, y algún código o ficha donde vea que pasó revisión, ya quedo tranquilo. Así sé exactamente qué me están enviando.”</blockquote>
+      </article>
+    </section>
+
+    <section class="profile" id="perfil-x1-b" aria-labelledby="x1-b-title">
+      <header class="profile-header">
+        <span class="profile-tag">Perfil X1-B</span>
+        <h2 id="x1-b-title">El comprador omnicanal impaciente</h2>
+        <p class="channel">Participantes: C4, C5 y C6 · Canales: Instagram y WhatsApp</p>
+      </header>
+      <article class="interview">
+        <h3>1. Demora para confirmar stock · Cliente C4</h3>
+        <p class="question">Pregunta: Cuéntame cómo te va normalmente cuando ves un par en Instagram y escribes al WhatsApp para comprarlo.</p>
+        <blockquote>“Ves el modelo en historias, escribes al toque con ganas de comprar y se demoran 15 o 20 minutos en contestarte porque tienen que ir a buscar si queda tu talla. En ese tiempo ya te aburriste de esperar o ya preguntaste en otra página que sí te respondió rápido.”</blockquote>
+      </article>
+      <article class="interview">
+        <h3>2. Pedidos cancelados después de pagar · Cliente C5</h3>
+        <p class="question">Pregunta: ¿Alguna vez transferiste por un par que te dijeron que sí había y después te avisaron que ya se había acabado? ¿Qué hiciste?</p>
+        <blockquote>“Sí, me pasó tal cual. Vi unas Dunk en Instagram, escribí al WhatsApp y me dijeron que sí había mi talla. Hice la transferencia al toque y a las tres horas me escribieron diciendo que ya no había porque la habían vendido en tienda. Sentí que me estafaron; te dejan esperando la devolución de tu plata y ya no dan ganas de volver a comprar.”</blockquote>
+      </article>
+      <article class="interview">
+        <h3>3. Separar la talla al momento de pagar · Cliente C6</h3>
+        <p class="question">Pregunta: Si pudieras ver el stock real en una página y bloquear tu talla unos minutos mientras transfieres, ¿te serviría?</p>
+        <blockquote>“De todas maneras. Si entro al link, veo en verde que mi talla está libre y la puedo separar unos 15 minutos mientras hago el yapeo o la transferencia sin miedo a que otro la compre en tienda, compro al toque sin estar rogando por chat que me respondan.”</blockquote>
+      </article>
+    </section>
+
+    <section class="profile" id="perfil-x1-c" aria-labelledby="x1-c-title">
+      <header class="profile-header">
+        <span class="profile-tag">Perfil X1-C</span>
+        <h2 id="x1-c-title">El cliente de tienda física</h2>
+        <p class="channel">Participantes: C7, C8 y C9 · Canal: tienda física en Lima</p>
+      </header>
+      <article class="interview">
+        <h3>1. Espera para probarse tallas · Cliente C7</h3>
+        <p class="question">Pregunta: Cuando vienes a la tienda a probarte un modelo, ¿cuánto suele demorar el vendedor en traerte tu talla?</p>
+        <blockquote>“Fui a la tienda a probarme unas y el vendedor tardó como 10 minutos buscando adentro porque no sabía si estaban en el almacén. Al final salió a decirme que no había mi talla; perdí tiempo parado y me fui a otra tienda.”</blockquote>
+      </article>
+      <article class="interview">
+        <h3>2. Seguridad del vendedor al revisar stock · Cliente C8</h3>
+        <p class="question">Pregunta: ¿Qué piensas cuando ves que el vendedor duda si queda tu talla o tiene que mandar mensajes para preguntar?</p>
+        <blockquote>“Sientes que tienen todo desordenado. Cuando vas en persona quieres que te atiendan rápido; si el chico revisa su pantalla o su celular y al segundo te dice ‘sí queda tu 9.5, ahorita te la traigo’, te da otra impresión de la tienda.”</blockquote>
+      </article>
+      <article class="interview">
+        <h3>3. Atención más rápida en mostrador · Cliente C9</h3>
+        <p class="question">Pregunta: ¿Qué cambiarías de la atención en tienda para que sea más rápida cuando vienes a buscar un par?</p>
+        <blockquote>“Que apenas les diga el modelo y mi talla puedan ver en segundos si hay o no hay —o incluso verlo yo en una pantallita en el mostrador— para no quedarme esperando por gusto si al final no tienen.”</blockquote>
+      </article>
+    </section>
+
+    <p class="eyebrow source-note">Fuente: Entrevista_Clientes_Restock.docx, recibida en la carpeta de archivos nuevos como Entrevista_Clientes_Restock.docx.pdf.</p>
+  </main>
+  <footer>Restock E.I.R.L. · Contenido presentado como evidencia cualitativa de la fase Empatizar.</footer>
+</body>
+</html>

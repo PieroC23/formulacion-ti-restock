@@ -97,7 +97,14 @@
     .product-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
     .tag { padding: 6px 10px; border-radius: 999px; background: #f2f1ed; color: #545650; font-size: 12px; }
     .booking-card { padding: 28px; }
-    .booking-step { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .buyer-chip { display: inline-flex; margin-left: 8px; padding: 7px 12px; border-radius: 999px; background: #f1eee8; color: #555950; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; vertical-align: middle; }
+    .flow-progress { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 20px; padding: 0; list-style: none; }
+    .flow-step { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .flow-step-marker { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-size: 12px; }
+    .flow-step.is-current { color: var(--ink); }
+    .flow-step.is-current .flow-step-marker { border-color: var(--orange); background: var(--orange); color: #fff; }
+    .flow-step.is-complete { color: var(--green); }
+    .flow-step.is-complete .flow-step-marker { border-color: var(--green); background: var(--green); color: #fff; }
     .booking-card h2 { margin: 7px 0 4px; font-size: 25px; }
     .help { margin: 0 0 20px; color: var(--muted); font-size: 13px; }
     .size-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
@@ -141,7 +148,9 @@
     }
     .reservation-status strong { display: block; font-size: 14px; }
     .reservation-status p { margin: 4px 0 0; font-size: 12px; }
+    .reservation-meta { color: #477057; }
     .timer { display: block; margin-top: 7px; font-size: 30px; font-variant-numeric: tabular-nums; font-weight: 900; letter-spacing: 0.06em; }
+    .flow-note { grid-column: 1 / -1; margin: 0 0 12px; color: var(--muted); font-size: 12px; }
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
     .step { padding: 15px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.65); }
     .step-number { color: var(--orange-dark); font-size: 11px; font-weight: 900; letter-spacing: 0.08em; }
@@ -155,6 +164,7 @@
       .booking-layout { grid-template-columns: 1fr; gap: 14px; }
       .product-art { min-height: 230px; padding: 22px; }
       .product-info, .booking-card { padding: 21px; }
+      .buyer-chip { margin: 9px 0 0; }
       .steps { grid-template-columns: 1fr; gap: 8px; }
       .step { display: grid; grid-template-columns: 38px 1fr; column-gap: 8px; align-items: center; }
       .step-number { grid-row: span 2; }
@@ -171,8 +181,9 @@
 
   <main>
     <span class="eyebrow">Prototipo interactivo · Design Thinking</span>
+    <span class="buyer-chip">Perfil X1-B · comprador omnicanal</span>
     <h1>Tu par, apartado sin incertidumbre.</h1>
-    <p class="intro">Elige una talla y simula una reserva temporal. La disponibilidad y el temporizador solo sirven para demostrar el flujo de compra.</p>
+    <p class="intro">Elige una talla y simula una reserva temporal. Este flujo responde a la necesidad de X1-B: confirmar existencias antes de pagar.</p>
 
     <div class="demo-note" role="note"><strong>Demostración:</strong> producto, tallas y stock son datos ficticios. La reserva se ejecuta únicamente en esta página; no consulta ni bloquea inventario real, no procesa pagos y se reinicia al recargar.</div>
 
@@ -209,9 +220,12 @@
       </article>
 
       <section class="booking-card" aria-labelledby="booking-title">
-        <span class="booking-step">Paso 1 de 2 · Selección</span>
+        <ol class="flow-progress" aria-label="Progreso del prototipo">
+          <li class="flow-step is-current" id="flow-select" aria-current="step"><span class="flow-step-marker">1</span><span>Elige talla</span></li>
+          <li class="flow-step" id="flow-confirm"><span class="flow-step-marker">2</span><span>Confirma reserva</span></li>
+        </ol>
         <h2 id="booking-title">Elige tu talla</h2>
-        <p class="help">Selecciona una talla disponible para continuar.</p>
+        <p class="help" id="booking-help">Selecciona una talla disponible para continuar.</p>
         <div class="size-grid" aria-label="Tallas disponibles">
           <button class="size-option" type="button" data-size="38" data-stock="1" aria-pressed="false"><span class="size-value">38</span><span class="size-stock">1 disponible</span></button>
           <button class="size-option" type="button" data-size="39" data-stock="2" aria-pressed="false"><span class="size-value">39</span><span class="size-stock">2 disponibles</span></button>
@@ -225,20 +239,22 @@
         <div class="reservation-status" id="reservation-status" role="status" hidden>
           <strong>Reserva de demostración activa</strong>
           <p id="reservation-copy"></p>
+          <p class="reservation-meta" id="reservation-meta">No se procesa un pago ni se apartan existencias reales.</p>
           <span class="timer" id="timer" aria-label="Tiempo restante">15:00</span>
         </div>
         <button class="release-button" id="release-button" type="button" hidden>Cancelar demostración</button>
       </section>
     </section>
 
-    <section class="steps" aria-label="Cómo funciona la demostración">
+    <section class="steps" aria-label="Flujo de compra esperado">
+      <p class="flow-note">Flujo completo esperado; esta demostración solo simula la selección y la reserva.</p>
       <div class="step"><span class="step-number">01</span><strong>Confirma la talla</strong><span>Consulta disponibilidad simulada.</span></div>
       <div class="step"><span class="step-number">02</span><strong>Aparta el par</strong><span>El prototipo inicia un temporizador de 15 minutos.</span></div>
-      <div class="step"><span class="step-number">03</span><strong>Continúa la compra</strong><span>En producción se verificaría el stock compartido entre canales.</span></div>
+      <div class="step"><span class="step-number">03</span><strong>Continúa la compra</strong><span>En el servicio real seguiría el pago y la validación del inventario compartido.</span></div>
     </section>
   </main>
 
-  <footer>Restock E.I.R.L. · Prototipo de experiencia, no conectado a sistemas de inventario.</footer>
+  <footer>Restock E.I.R.L. · Demostración visual, sin conexión con las existencias reales.</footer>
 
   <script>
     const sizeOptions = document.querySelectorAll('.size-option');
@@ -246,11 +262,30 @@
     const reserveButton = document.getElementById('reserve-button');
     const reservationStatus = document.getElementById('reservation-status');
     const reservationCopy = document.getElementById('reservation-copy');
+    const reservationMeta = document.getElementById('reservation-meta');
     const timer = document.getElementById('timer');
     const releaseButton = document.getElementById('release-button');
+    const flowSelect = document.getElementById('flow-select');
+    const flowConfirm = document.getElementById('flow-confirm');
+    const bookingTitle = document.getElementById('booking-title');
+    const bookingHelp = document.getElementById('booking-help');
     let selectedSize = null;
     let countdown = null;
     let expiresAt = 0;
+
+    function setReservationStep(isActive) {
+      flowSelect.classList.toggle('is-current', !isActive);
+      flowSelect.classList.toggle('is-complete', isActive);
+      flowConfirm.classList.toggle('is-current', isActive);
+      flowSelect.removeAttribute('aria-current');
+      flowConfirm.removeAttribute('aria-current');
+      (isActive ? flowConfirm : flowSelect).setAttribute('aria-current', 'step');
+      bookingTitle.textContent = isActive ? 'Reserva en curso' : 'Elige tu talla';
+      bookingHelp.textContent = isActive
+        ? 'Tu reserva de demostración está activa durante 15 minutos.'
+        : 'Selecciona una talla disponible para continuar.';
+      reserveButton.hidden = isActive;
+    }
 
     function finishReservation(message) {
       window.clearInterval(countdown);
@@ -264,6 +299,7 @@
         option.disabled = option.dataset.stock === '0';
         option.setAttribute('aria-pressed', 'false');
       });
+      setReservationStep(false);
       availability.textContent = message;
     }
 
@@ -279,7 +315,9 @@
       option.addEventListener('click', () => {
         selectedSize = option.dataset.size;
         sizeOptions.forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
-        availability.textContent = `Talla ${selectedSize} seleccionada · ${option.dataset.stock} unidad(es) de demostración.`;
+        const stock = Number(option.dataset.stock);
+        const stockText = stock === 1 ? 'Queda 1 unidad simulada.' : `Quedan ${stock} unidades simuladas.`;
+        availability.textContent = `Talla ${selectedSize} seleccionada. ${stockText}`;
         reserveButton.disabled = false;
       });
     });
@@ -287,12 +325,14 @@
     reserveButton.addEventListener('click', () => {
       if (!selectedSize) return;
       expiresAt = Date.now() + 15 * 60 * 1000;
-      reservationCopy.textContent = `Talla ${selectedSize} apartada en esta demostración.`;
+      reservationCopy.textContent = `Talla ${selectedSize} · confirmación de reserva simulada.`;
+      reservationMeta.textContent = 'No se procesa un pago ni se apartan existencias reales.';
       reservationStatus.hidden = false;
       releaseButton.hidden = false;
       reserveButton.disabled = true;
       sizeOptions.forEach((option) => { option.disabled = true; });
       availability.textContent = 'La talla queda bloqueada solo en esta pantalla de prueba.';
+      setReservationStep(true);
       updateTimer();
       countdown = window.setInterval(updateTimer, 1000);
     });

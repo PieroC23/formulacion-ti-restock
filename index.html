@@ -496,6 +496,47 @@
     .dt-feedback-question { border-top: 3px solid #617da3; }
     .dt-feedback-idea { border-top: 3px solid #9a6b9f; }
     .dt-source-caption { margin: 0.35rem 0 0.8rem; color: var(--text-light); font-size: 0.76rem; }
+    .dt-interview-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin: 0.2rem 0 0.8rem;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--beige-400);
+      border-radius: 999px;
+      color: var(--brown-800);
+      background: #fffdf9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dt-interview-link:hover, .dt-journey-full-link:hover { border-color: var(--accent); background: var(--beige-200); }
+    .dt-journey-visual {
+      margin: 0.8rem 0 1rem;
+      padding: 0.6rem;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      background: #fffdf9;
+    }
+    .dt-journey-visual img { display: block; width: 100%; height: auto; border-radius: 5px; }
+    .dt-journey-visual figcaption { margin: 0.55rem 0; color: var(--text-light); font-size: 0.76rem; }
+    .dt-journey-full-link { margin: 0.2rem 0 0.4rem; }
+    .dt-empathy-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0.8rem 0 1rem;
+    }
+    .dt-empathy-figure {
+      min-width: 0;
+      margin: 0;
+      padding: 0.55rem;
+      border: 1px solid var(--beige-300);
+      border-radius: var(--radius-sm);
+      background: #fffdf9;
+    }
+    .dt-empathy-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
+    .dt-empathy-figure figcaption { padding: 0.45rem 0.2rem 0.1rem; color: var(--text-mid); font-size: 0.76rem; font-weight: 700; }
     .dt-note {
       margin: 0.8rem 0;
       padding: 0.75rem 0.9rem;
@@ -510,6 +551,7 @@
       .dt-phase-nav { display: flex; overflow-x: auto; padding: 0.15rem 0 0.5rem; scroll-snap-type: x mandatory; }
       .dt-phase-nav a { flex: 0 0 145px; scroll-snap-align: start; }
       .dt-grid-2, .dt-grid-3, .dt-grid-4, .dt-journey-grid, .dt-storyboard, .dt-feedback-grid, .dt-scamper-grid { grid-template-columns: 1fr; }
+      .dt-empathy-gallery { grid-template-columns: 1fr; }
       .dt-journey-card h4 { min-height: 0; }
     }
     .source-appendix {
@@ -2171,6 +2213,7 @@
               <span>Entrevistas en profundidad · método 3</span><span>Mapa de empatía · método 6</span><span>Customer Journey Map · método 7</span>
             </div>
             <p>Se realizaron nueve entrevistas semiestructuradas (tres por perfil) en setiembre y octubre de 2026, con preguntas de seguimiento “¿por qué?”. Se elaboraron un mapa de empatía y un recorrido del comprador omnicanal.</p>
+            <a class="dt-interview-link" href="entrevistas-clientes.html" target="_blank" rel="noopener noreferrer">Abrir preguntas y respuestas de las entrevistas en una pestaña nueva ↗</a>
             <p><strong>Hallazgo:</strong> el dolor no es solo la falta de stock: también afecta la confianza la cancelación posterior al pago, la demora en confirmar y la preocupación por la autenticidad y el estado de la caja. El recorrido identifica demoras de consulta de 10–25 minutos y riesgo de sobreasignar una unidad entre canales.</p>
             <details class="dt-detail">
               <summary>Explorar las entrevistas, el mapa de empatía y el recorrido</summary>
@@ -2192,7 +2235,31 @@
                   <article class="dt-card"><span class="dt-label">Piensa</span><p>Cuestiona la seguridad del pago anticipado sin ver el producto, teme la cancelación posterior al abono e interpreta desconocer el stock como desorden operativo.</p></article>
                   <article class="dt-card"><span class="dt-label">Siente</span><p>Ansiedad entre transferencia y confirmación; frustración ante cancelaciones unilaterales; entusiasmo por un lanzamiento codiciado y desconfianza de canales informales.</p></article>
                 </div>
-                <h4>Recorrido de X1-B: del descubrimiento a la ruptura</h4>
+                <h4>Mapas de empatía por perfil</h4>
+                <div class="dt-empathy-gallery">
+                  <figure class="dt-empathy-figure">
+                    <img src="assets/images/mapa-empatia-x1-a-andres.jpeg" alt="Mapa de empatía de Andrés, perfil X1-A, coleccionista exigente" loading="lazy" />
+                    <figcaption>X1-A · Andrés, el coleccionista</figcaption>
+                  </figure>
+                  <figure class="dt-empathy-figure">
+                    <img src="assets/images/mapa-empatia-x1-b-lucia.jpeg" alt="Mapa de empatía de Lucía, perfil X1-B, compradora omnicanal impaciente" loading="lazy" />
+                    <figcaption>X1-B · Lucía, la impaciente</figcaption>
+                  </figure>
+                  <figure class="dt-empathy-figure">
+                    <img src="assets/images/mapa-empatia-x1-c-marco.jpeg" alt="Mapa de empatía de Marco, perfil X1-C, cliente de tienda física" loading="lazy" />
+                    <figcaption>X1-C · Marco, cliente de tienda</figcaption>
+                  </figure>
+                </div>
+                <p class="dt-source-caption">Los mapas individuales complementan la síntesis consolidada de los patrones recogidos por perfil.</p>
+                <h4>Customer Journey Map AS-IS · Escenario ilustrativo</h4>
+                <figure class="dt-journey-visual">
+                  <a href="assets/images/customer-journey-as-is.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Abrir el Customer Journey Map AS-IS en una pestaña nueva">
+                    <img src="assets/images/customer-journey-as-is.jpeg" alt="Customer Journey Map AS-IS de una compra digital cancelada por falta de stock, desde la búsqueda hasta la posventa" loading="lazy" />
+                  </a>
+                  <figcaption>El mapa identifica a Diego Ramírez como un perfil ficticio y señala que las emociones y la secuencia individual son ilustrativas, no resultados de encuestas. Es un escenario AS-IS y no representa una medición directa de las nueve entrevistas.</figcaption>
+                  <a class="dt-interview-link dt-journey-full-link" href="assets/images/customer-journey-as-is.jpeg" target="_blank" rel="noopener noreferrer">Abrir imagen completa en una pestaña nueva ↗</a>
+                </figure>
+                <h4>Recorrido cualitativo de X1-B basado en entrevistas</h4>
                 <div class="dt-journey-grid">
                   <article class="dt-journey-card"><span class="dt-label">01 · Descubre</span><h4>Instagram / TikTok</h4><span class="dt-mood">Emoción +2</span><p>No ve existencias precisas por talla.</p></article>
                   <article class="dt-journey-card"><span class="dt-label">02 · Consulta</span><h4>WhatsApp Business</h4><span class="dt-mood">Emoción 0</span><p>La verificación manual puede tardar 10–25 minutos.</p></article>
